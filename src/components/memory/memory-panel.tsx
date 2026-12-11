@@ -7,6 +7,8 @@ import type { MemoryTab } from "@/features/memory/domain/preview";
 import { MemoryTabs } from "./memory-tabs";
 import { SampleCard } from "./sample-card";
 import { ItemInspector } from "./item-inspector";
+import type { LiveSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
+import { ClassOverview } from "@/components/source-analysis/class-overview";
 
 type MemoryPanelProps = {
   activeTab: MemoryTab;
@@ -16,6 +18,7 @@ type MemoryPanelProps = {
   showSamples: boolean;
   onToggleSamples: () => void;
   isEdited: boolean;
+  analysis: LiveSourceAnalysis;
 };
 
 export function MemoryPanel({
@@ -26,9 +29,10 @@ export function MemoryPanel({
   showSamples,
   onToggleSamples,
   isEdited,
+  analysis,
 }: MemoryPanelProps) {
   const tab = MEMORY_TABS.find((item) => item.id === activeTab);
-  const items = SAMPLE_MEMORY[activeTab];
+  const items = activeTab === "class-data" ? [] : SAMPLE_MEMORY[activeTab];
   const selectedItem = showSamples
     ? items.find((item) => item.id === selectedId)
     : undefined;
@@ -42,15 +46,21 @@ export function MemoryPanel({
           <ScanLine size={16} />
           Memory explorer
         </h2>
-        <span className="sample-label">SAMPLE DATA</span>
+        <span
+          className={activeTab === "class-data" ? "live-label" : "sample-label"}
+        >
+          {activeTab === "class-data" ? "LIVE SOURCE" : "SAMPLE DATA"}
+        </span>
       </div>
       <MemoryTabs activeTab={activeTab} onSelect={onTabSelect} />
       <div className="sample-notice">
         <Info size={14} />
         <span>
-          {isEdited
-            ? "Source edited. These fixed samples do not reflect your changes."
-            : "Illustrative samples only. Your code has not been executed."}
+          {activeTab === "class-data"
+            ? "Source declarations only. Initializers are not current runtime values."
+            : isEdited
+              ? "Source edited. These fixed samples do not reflect your changes."
+              : "Illustrative samples only. Your code has not been executed."}
         </span>
       </div>
       <div
@@ -60,64 +70,72 @@ export function MemoryPanel({
         tabIndex={0}
         className="memory-content"
       >
-        <div className="region-heading">
-          <div>
-            <h3>{tab?.label}</h3>
-            <p>{tab?.description}</p>
-          </div>
-          <button
-            className="subtle-button"
-            onClick={onToggleSamples}
-            aria-pressed={showSamples}
-          >
-            {showSamples ? <EyeOff size={14} /> : <Eye size={14} />}
-            {showSamples ? "Hide samples" : "Show samples"}
-          </button>
-        </div>
-        {showSamples ? (
-          <div className="memory-canvas">
-            <div className="canvas-label">
-              <span className="region-dot" />
-              {activeTab === "heap"
-                ? "SAMPLE OBJECTS"
-                : activeTab === "stack"
-                  ? "SAMPLE CALL STACK"
-                  : "SAMPLE CLASS OVERVIEW"}
-              <span>{items.length.toString().padStart(2, "0")}</span>
-            </div>
-            <div className="sample-grid">
-              {items.map((item) => (
-                <SampleCard
-                  key={item.id}
-                  item={item}
-                  selected={selectedId === item.id}
-                  onSelect={() => onSelect(item.id)}
-                />
-              ))}
-            </div>
-            <p className="canvas-caption">
-              {activeTab === "heap"
-                ? "Two instances. Independent fields. One shared class."
-                : activeTab === "stack"
-                  ? "Local references point to objects in the heap."
-                  : "A logical class-level view. Implementation details vary."}
-            </p>
-          </div>
+        {activeTab === "class-data" ? (
+          <ClassOverview analysis={analysis} />
         ) : (
-          <div className="memory-empty">
-            <Box size={30} />
-            <h4>No memory state to display</h4>
-            <p>
-              No execution has been recorded. Show the samples to explore the
-              interface.
-            </p>
-            <button className="secondary-button" onClick={onToggleSamples}>
-              Show sample data
-            </button>
-          </div>
+          <>
+            <div className="region-heading">
+              <div>
+                <h3>{tab?.label}</h3>
+                <p>{tab?.description}</p>
+              </div>
+              <button
+                className="subtle-button"
+                onClick={onToggleSamples}
+                aria-pressed={showSamples}
+              >
+                {showSamples ? <EyeOff size={14} /> : <Eye size={14} />}
+                {showSamples ? "Hide samples" : "Show samples"}
+              </button>
+            </div>
+            {showSamples ? (
+              <div className="memory-canvas">
+                <div className="canvas-label">
+                  <span className="region-dot" />
+                  {activeTab === "heap"
+                    ? "SAMPLE OBJECTS"
+                    : activeTab === "stack"
+                      ? "SAMPLE CALL STACK"
+                      : "SAMPLE CLASS OVERVIEW"}
+                  <span>{items.length.toString().padStart(2, "0")}</span>
+                </div>
+                <div className="sample-grid">
+                  {items.map((item) => (
+                    <SampleCard
+                      key={item.id}
+                      item={item}
+                      selected={selectedId === item.id}
+                      onSelect={() => onSelect(item.id)}
+                    />
+                  ))}
+                </div>
+                <p className="canvas-caption">
+                  {activeTab === "heap"
+                    ? "Two instances. Independent fields. One shared class."
+                    : activeTab === "stack"
+                      ? "Local references point to objects in the heap."
+                      : "A logical class-level view. Implementation details vary."}
+                </p>
+              </div>
+            ) : (
+              <div className="memory-empty">
+                <Box size={30} />
+                <h4>No memory state to display</h4>
+                <p>
+                  No execution has been recorded. Show the samples to explore
+                  the interface.
+                </p>
+                <button className="secondary-button" onClick={onToggleSamples}>
+                  Show sample data
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
-      <ItemInspector item={selectedItem} onClose={() => onSelect(null)} />
+      {activeTab !== "class-data" && (
+        <ItemInspector item={selectedItem} onClose={() => onSelect(null)} />
+      )}
       <div className="memory-legend">
         <span>
           <i className="legend-heap" />

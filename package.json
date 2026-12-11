@@ -20,10 +20,13 @@
     "format:check": "prettier --check ."
   },
   "overrides": {
-    "dompurify": "^3.5.1"
+    "dompurify": "^3.5.1",
+    "lodash": "^4.18.1",
+    "lodash-es": "^4.18.1"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
+    "java-parser": "^3.0.1",
     "lucide-react": "^1.90.0",
     "monaco-editor": "^0.58.0",
     "next": "^16.5.1",

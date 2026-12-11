@@ -21,6 +21,59 @@ vi.mock("@/components/editor/editor-panel", () => ({
 }));
 
 describe("frontend workspace", () => {
+  it("updates live declarations and reports invalid source without altering heap samples", async () => {
+    const user = userEvent.setup();
+    render(<Workspace />);
+    const editor = screen.getByRole("textbox", { name: "Java source code" });
+    await user.click(screen.getByRole("tab", { name: "Class Data" }));
+    const overview = screen.getByRole("region", {
+      name: "Live source overview",
+    });
+    expect(await within(overview).findByText("university", {}, { timeout: 5000 })).toBeVisible();
+    expect(within(overview).getByText('"UCSC"')).toBeVisible();
+    expect(within(overview).queryByText('"MIT"')).not.toBeInTheDocument();
+    await user.clear(editor);
+    await user.paste(
+      "class Person { static int age = 20; String label; Person(String label) {} void rename(String value) {} }",
+    );
+    expect(
+      await within(overview).findByRole("heading", {
+        name: "Person",
+      }),
+    ).toBeVisible();
+    expect(within(overview).getByText("age")).toBeVisible();
+    expect(within(overview).getByText("static")).toBeVisible();
+    expect(
+      within(overview).getByText("void rename(String value)"),
+    ).toBeVisible();
+    expect(within(overview).queryByText("university")).not.toBeInTheDocument();
+    await user.clear(editor);
+    await user.paste("class Broken {");
+    expect(
+      await screen.findByText(/Could not parse this source/),
+    ).toBeVisible();
+    expect(
+      within(overview).queryByRole("heading", { name: "Person" }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Heap" }));
+    expect(
+      screen.getByRole("button", { name: "Inspect Student Object #1" }),
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: /Run/ })).toBeDisabled();
+  });
+
+  it("shows unsupported expression diagnostics alongside useful declarations", async () => {
+    const user = userEvent.setup();
+    render(<Workspace />);
+    await user.clear(screen.getByRole("textbox"));
+    await user.paste("class A { static int total = 1 + 2; }");
+    await user.click(screen.getByRole("tab", { name: "Class Data" }));
+    expect(
+      await screen.findByText(/Initializer for total is an expression/),
+    ).toBeVisible();
+    expect(screen.getByText("1 + 2")).toBeVisible();
+    expect(screen.getByText("Expression · not evaluated")).toBeVisible();
+  });
   it("clearly labels samples and keeps execution unavailable", () => {
     render(<Workspace />);
     expect(screen.getByText("Simulation")).toBeVisible();
@@ -54,7 +107,7 @@ describe("frontend workspace", () => {
     ).toBeVisible();
     await user.keyboard("{End}");
     expect(screen.getByRole("tab", { name: "Class Data" })).toHaveFocus();
-    expect(screen.getByText("university")).toBeVisible();
+    expect(await screen.findByText("university")).toBeVisible();
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Heap" })).toHaveFocus();
     await user.keyboard("{ArrowLeft}");
@@ -68,7 +121,7 @@ describe("frontend workspace", () => {
     render(<Workspace />);
     await user.clear(screen.getByRole("textbox", { name: "Java source code" }));
     expect(screen.getByText(/Source edited/)).toBeVisible();
-    expect(screen.getByText(/Your editor is empty/)).toBeVisible();
+    expect(await screen.findByText(/Your editor is empty/)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Hide samples" }));
     expect(screen.getByText("No memory state to display")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Reset preview" }));

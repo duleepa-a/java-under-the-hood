@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Terminal, ChevronDown, ChevronUp, Info } from "lucide-react";
+import { Terminal, ChevronDown, ChevronUp } from "lucide-react";
+import type { LiveSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
+import { SourceDiagnostics } from "@/components/source-analysis/source-diagnostics";
 
-export function ProgramOutput({ emptySource }: { emptySource: boolean }) {
+export function ProgramOutput({ analysis }: { analysis: LiveSourceAnalysis }) {
   const [expanded, setExpanded] = useState(true);
   return (
     <section className="output-panel" aria-labelledby="output-heading">
@@ -27,13 +29,8 @@ export function ProgramOutput({ emptySource }: { emptySource: boolean }) {
             <p>No program output. Execution is not connected.</p>
           </div>
           <div className="output-row">
-            <span className="output-channel diagnostic">INFO</span>
-            <p>
-              <Info size={12} />
-              {emptySource
-                ? "Your editor is empty. Restore the example to get started."
-                : "Frontend preview ready. Source analysis and execution are planned."}
-            </p>
+            <span className="output-channel diagnostic">SOURCE</span>
+            <SourceDiagnostics analysis={analysis} />
           </div>
         </div>
       )}

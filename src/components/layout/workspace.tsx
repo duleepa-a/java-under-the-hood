@@ -10,9 +10,11 @@ import {
 } from "@/components/execution/execution-toolbar";
 import { ProgramOutput } from "@/components/execution/program-output";
 import { useWorkspace } from "@/features/workspace/application/use-workspace";
+import { useSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
 
 export function Workspace() {
   const workspace = useWorkspace();
+  const analysis = useSourceAnalysis(workspace.source);
   return (
     <>
       <a className="skip-link" href="#workspace">
@@ -36,11 +38,11 @@ export function Workspace() {
         <div className="preview-banner">
           <FlaskConical size={16} />
           <p id="execution-unavailable">
-            <strong>Frontend preview</strong>
-            <span className="separator">/</span>Explore the editor and sample
-            memory views. Run and playback arrive with the simulator in Phase 3.
+            <strong>Live source analysis</strong>
+            <span className="separator">/</span>Class Data follows your code.
+            Heap and Stack are samples. Execution arrives in Phase 3.
           </p>
-          <span className="phase-badge">PHASE 01</span>
+          <span className="phase-badge">PHASE 02</span>
         </div>
         <div className="workspace-panels">
           <div className="source-column">
@@ -49,7 +51,7 @@ export function Workspace() {
               onChange={workspace.setSource}
               isEdited={workspace.isEdited}
             />
-            <ProgramOutput emptySource={!workspace.source.trim()} />
+            <ProgramOutput analysis={analysis} />
           </div>
           <MemoryPanel
             activeTab={workspace.activeTab}
@@ -59,6 +61,7 @@ export function Workspace() {
             showSamples={workspace.showSamples}
             onToggleSamples={workspace.toggleSamples}
             isEdited={workspace.isEdited}
+            analysis={analysis}
           />
         </div>
         <ExecutionToolbar />
@@ -68,7 +71,7 @@ export function Workspace() {
             Educational logical model<span className="footer-divider">/</span>No
             Java runtime connected
           </span>
-          <p>Sample data · Not physical JVM memory</p>
+          <p>Live declarations + sample memory · Not physical JVM memory</p>
         </footer>
       </main>
     </>

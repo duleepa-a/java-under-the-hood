@@ -1,7 +1,10 @@
 import type { MemoryTab, PreviewItem } from "../domain/preview";
 
 // Static illustrations for Phase 1. These are never derived from editor content.
-export const SAMPLE_MEMORY: Record<MemoryTab, readonly PreviewItem[]> = {
+export const SAMPLE_MEMORY: Record<
+  Exclude<MemoryTab, "class-data">,
+  readonly PreviewItem[]
+> = {
   heap: [
     {
       id: "student-1",
@@ -34,29 +37,6 @@ export const SAMPLE_MEMORY: Record<MemoryTab, readonly PreviewItem[]> = {
       ],
       explanation:
         "Each thread has its own JVM stack. This sample frame illustrates local references to the two heap instances. A reference is not the object itself. The args parameter is omitted from this simplified illustration.",
-    },
-  ],
-  "class-data": [
-    {
-      id: "student-class",
-      title: "Student",
-      subtitle: "Class-level information",
-      kind: "Class",
-      fields: [
-        {
-          name: "university",
-          value: '"UCSC" → "MIT"',
-          type: "static String · illustrative change",
-        },
-        {
-          name: "Student(String name)",
-          value: "constructor",
-          type: "signature",
-        },
-        { name: "main(String[] args)", value: "void", type: "static method" },
-      ],
-      explanation:
-        "Static state is associated with the declaring class and shared across instances. This logical view illustrates an initializer and a later assignment; it does not show a current run value or a physical method-area layout. JVM implementations vary.",
     },
   ],
 };
