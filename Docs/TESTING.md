@@ -4,7 +4,7 @@
 
 Tests should protect the educational correctness of the memory model, not merely check that components render.
 
-## Current Phase 0–3 coverage
+## Current Phase 0–4 coverage
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
 `npm run format:check` from the repository root. The original workspace tests
@@ -50,12 +50,25 @@ tests run the actual simulator through the workspace, confirming heap/stack
 state, separate source and static values, output, stale-source behavior, rerun,
 reset preserving source, blocked programs, and incomplete runs.
 
-There are 87 passing unit/component tests. Eight production browser checks run
+Phase 3 completed with 87 passing unit/component tests. Eight production browser checks ran
 the existing workspace/source checks plus two simulation scenarios on desktop
 and mobile. They exercise stepping, reverse static updates, local references,
 keyboard timeline seeking, Play/Pause/speed, aliasing, output, source edits,
 blocked loops, null-access diagnostics, and reset. Browser tests use one worker
 to keep memory use bounded and capture runtime screenshots for visual review.
+
+Phase 4 brings the total to 99 unit/component tests and 12 production browser
+checks. Domain tests cover alias targets, null/missing references, selection owner
+identity, current-snapshot inspector facts, and event targeting. Workspace tests
+exercise mutation/reversal, missing selection, frame order/return, keyboard
+selection, static/source separation, rerun/reset, and stale-source highlighting.
+
+The added desktop/mobile browser scenarios compare SVG endpoints to real DOM
+anchors before and after resizing, confirm aliases share one object, follow
+reference-to-null transitions, and inspect through keyboard controls. They check
+Monaco decoration position against the actual source line, the plain-text marked
+excerpt, stale-source clearing, and reduced-motion animation suppression.
+Reference-map and source-highlight screenshots are saved for visual review.
 
 JVM-backed execution/integration tests remain future work. These tests establish
 the documented educational subset, not arbitrary Java execution or compiler

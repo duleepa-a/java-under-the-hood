@@ -209,6 +209,25 @@ source independently. All Java processing happens in the browser. No backend or
 instrumentation was introduced. See [SIMULATION.md](SIMULATION.md) for the exact
 language subset and model boundaries.
 
+## Implemented Phase 4 presentation
+
+Focused components under `components/memory/` render object cards, active-first
+frames, static bindings, reference sources/edges, and a recorded inspector.
+Pure helpers under `features/memory/domain/` derive typed selections, direct
+references, affected identities, and current-snapshot inspection facts.
+
+Selection belongs to workspace state and pauses playback. The inspector resolves
+identity against each selected snapshot; missing items never retain old values.
+Run and Reset clear selection. Live declarations remain independent of recording.
+
+The reference map renders each heap identity once and measures HTML anchors for
+decorative SVG paths. Resize observation handles responsive layout changes.
+Only stack-binding arrows are drawn; static/field references remain inspectable.
+No graph library or reachability inference is involved. Editor decorations use
+the selected event location and are suppressed for mismatched source revisions.
+Memory and editor-specific styles live beside those components. See
+[VISUALIZATION.md](VISUALIZATION.md) for interaction and accessibility details.
+
 ## Future JVM backend
 
 A future backend may use JDI or Java agent instrumentation. It should translate observations into the same event contract where possible.

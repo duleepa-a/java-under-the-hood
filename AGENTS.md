@@ -4,10 +4,11 @@ Read and follow [Docs/AGENTS.md](Docs/AGENTS.md) and the documentation linked in
 [README.md](README.md) before changing this project. The canonical product and
 engineering requirements live in `Docs/`.
 
-The current implementation covers Phases 0 through 3. See
+The current implementation covers Phases 0 through 4. See
 [Docs/SOURCE_ANALYSIS.md](Docs/SOURCE_ANALYSIS.md) for the source-analysis boundary.
 The educational simulator's exact subset is documented in
-[Docs/SIMULATION.md](Docs/SIMULATION.md). Richer visualization and real JVM
+[Docs/SIMULATION.md](Docs/SIMULATION.md). Recorded visualization is described in
+[Docs/VISUALIZATION.md](Docs/VISUALIZATION.md). Phase 5 quality work and real JVM
 execution remain separate future milestones.
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -111,7 +111,7 @@ Support only the subset described in `MVP_SCOPE.md`.
 - Source edits pause playback and mark the recording stale. Unsupported syntax blocks a run; failed checks and resource limits expose only an explicitly incomplete prefix with diagnostics. Output belongs to the selected step.
 - The starter, void method calls, constructor parameters, static/instance updates, aliases, null, reference reassignment, and basic println are covered. No backend, Java process, compiler, or instrumentation was introduced.
 - Lint, strict type-check, 87 unit/component tests, production build, and eight desktop/mobile production browser checks passed. Runtime screenshots were visually reviewed.
-- Phase 4 and subsequent phases remain unstarted. Reference edges, current-line/affected-item highlights, transitions, and richer runtime inspection are still planned.
+- At the end of Phase 3, richer visualization remained planned; see the Phase 4 completion notes below.
 
 **Acceptance criteria**
 - Running the starter example produces repeatable steps.
@@ -123,15 +123,22 @@ Support only the subset described in `MVP_SCOPE.md`.
 
 ## Phase 4 — Visual memory model
 
-- [ ] Render heap objects as cards/nodes with object IDs and instance fields.
-- [ ] Render references from stack locals to heap objects.
-- [ ] Render static fields in a class-level state panel.
-- [ ] Render active stack frames in call-stack order.
-- [ ] Highlight the current statement and affected memory item.
-- [ ] Animate object creation and field updates with restrained motion.
-- [ ] Support selecting an object/reference/field to inspect details.
-- [ ] Show a short educational explanation for each event.
-- [ ] Add a legend explaining colors, references, and logical areas.
+- [x] Render heap objects as cards/nodes with object IDs and instance fields.
+- [x] Render references from stack locals to heap objects.
+- [x] Render static fields in a class-level state panel.
+- [x] Render active stack frames in call-stack order.
+- [x] Highlight the current statement and affected memory item.
+- [x] Animate object creation and field updates with restrained motion.
+- [x] Support selecting an object/reference/field to inspect details.
+- [x] Show a short educational explanation for each event.
+- [x] Add a legend explaining colors, references, and logical areas.
+
+**Phase 4 implementation notes**
+- Stable object cards, active-first frames, and static binding rows render the selected immutable snapshot. Typed selection and inspection follow identity across steps; missing items show an explicit absence message. Selecting pauses playback, and Run/Reset clear selection.
+- Stack reference arrows use measured SVG endpoints, update on resize, and converge on one card for aliases. Null and missing targets create no arrows. Static/field references remain inspectable separately; no GC/reachability claims are made.
+- Monaco highlights the selected event line and gutter; plain-text mode provides a marked source excerpt. Stale source suppresses highlighting. Affected items have labels/borders, brief transitions respect reduced motion, and the legend explains logical areas.
+- Lint, strict type-check, 99 unit/component tests, production build, formatting, and 12 desktop/mobile production browser checks passed. Browser checks verify actual arrow geometry before/after resize, alias/null transitions, source-line position, keyboard inspection, and reduced motion. Desktop/mobile captures were reviewed.
+- See [VISUALIZATION.md](VISUALIZATION.md). The simulator subset is unchanged. Phase 5 remains the next milestone; backend and JVM instrumentation remain future work.
 
 **Acceptance criteria**
 - The selected execution step and highlighted source line agree.

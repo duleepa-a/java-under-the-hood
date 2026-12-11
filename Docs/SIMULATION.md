@@ -141,6 +141,7 @@ boundaries, playback/speed, reset, stale source, superseded runs, and load failu
 Component and production browser tests cover the user workflow, including
 source/static-state separation and desktop/mobile layouts.
 
-Phase 4 still owns reference edges, current-line highlighting, affected-item
-highlighting, transitions, and richer runtime selection/inspection. This phase
-uses simple read-only runtime tables so simulation behavior can be reviewed first.
+Phase 4 adds reference edges, current-line and affected-item highlighting,
+restrained transitions, and recorded-state selection/inspection. The simulator's
+subset and runtime semantics are unchanged. See [VISUALIZATION.md](VISUALIZATION.md)
+for the presentation contract and reference-map boundaries.

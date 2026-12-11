@@ -6,13 +6,21 @@ JVM Lens is an educational web application for exploring Java's runtime behavior
 
 > Accuracy principle: JVM Lens visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
 
-## Current milestone: Phase 3
+## Current milestone: Phase 4
 
 Run now records a deterministic educational simulation of a deliberately narrow
 Java subset in your browser. Step Forward/Back, Play/Pause, playback speed, and a
 keyboard-accessible timeline browse immutable recorded states. Heap and Stack
 show objects and frames from the selected state; Class Data separates recorded
 static values from live source declarations. Output follows the selected step.
+
+Heap objects now have selectable cards and measured reference arrows from active
+stack bindings. Aliases share one target card. Stack shows the active invocation
+first, and the inspector explains objects, references, fields, and frames using
+the current snapshot. Recorded source lines and affected items are highlighted;
+short transitions respect reduced motion. The responsive map draws stack arrows
+only, with field/static references available for inspection separately. See
+[the visualization contract](Docs/VISUALIZATION.md).
 
 The starter creates two Student objects, assigns their names through constructor
 frames, stores local references, and updates the shared university field. The
@@ -58,7 +66,8 @@ npm run format:check
 ```
 
 Browser checks cover the real Monaco editor, live declaration updates,
-simulation, reversible stepping, playback, output, diagnostics, and sample
+simulation, reference geometry, inspection, source highlighting, reversible
+stepping, playback, output, diagnostics, and sample
 exploration at desktop and mobile sizes. Build first,
 then run:
 
@@ -84,13 +93,13 @@ traces are written to the ignored `test-results/` directory.
 src/app/                         App Router entry points and design tokens/styles
 src/components/layout/           Header and workspace composition
 src/components/editor/           Monaco integration and editor chrome
-src/components/memory/           Tabs, sample presentation, and inspector
-src/components/execution/        Timeline, run status, runtime tables, and output
+src/components/memory/           Object/frame cards, reference map, tabs, inspectors
+src/components/execution/        Timeline, run status, and output
 src/components/source-analysis/ Live declarations and source diagnostics
 src/features/source-analysis/   Domain contract, debounced hook, Java CST adapter
 src/features/execution/         Typed events/reducer, timeline hook, bounded simulator
 src/features/workspace/application/  Small coordinating state hook
-src/features/memory/domain/      Typed preview presentation models
+src/features/memory/domain/      Selection, references, inspection, presentation models
 src/features/memory/application/ Explicit static sample fixtures
 src/lib/constants/               Starter source
 src/lib/java/                    Shared CST helpers
@@ -127,11 +136,12 @@ The Java parser currently pins older Lodash releases. Compatible overrides for
 `lodash` and `lodash-es` select patched 4.18.x releases. Revisit these overrides
 when the parser updates its dependency pins.
 
-## Next: Phase 4
+## Next: Phase 5
 
-Add reference edges, current-statement and affected-item highlighting, restrained
-transitions, and richer runtime selection/inspection. The simulator and simple
-runtime tables are reviewable now; this implementation stops at Phase 3.
+Continue quality and usability work: broaden keyboard/contrast review, measure
+performance with larger supported examples, and improve the sample-program
+experience within the documented subset. Arrays require separate simulator work.
+This implementation stops at Phase 4; JVM execution remains a future milestone.
 
 ## Product goals
 
@@ -153,6 +163,7 @@ runtime tables are reviewable now; this implementation stops at Phase 3.
 - [TESTING.md](./Docs/TESTING.md) — test strategy.
 - [SOURCE_ANALYSIS.md](./Docs/SOURCE_ANALYSIS.md) — implemented parser strategy and limits.
 - [SIMULATION.md](./Docs/SIMULATION.md) — implemented execution subset, model, and bounds.
+- [VISUALIZATION.md](./Docs/VISUALIZATION.md) — recorded reference map, inspection, and source feedback.
 - [CODEX_PROMPT.md](./Docs/CODEX_PROMPT.md) — initial prompt to give Codex.
 
 ## Suggested first implementation

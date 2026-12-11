@@ -82,3 +82,16 @@ The correct conceptual result is one Student object with two references, not two
 The live source overview describes what is declared in the editor. Runtime state describes the result of executing a particular source revision.
 
 Do not conflate a field's source initializer with its current value after execution.
+
+## Implemented recorded visualization
+
+The Heap map draws active stack references, including `this`, to one card per
+recorded object identity. Aliases converge on the same card; null creates no
+arrow. Static and instance-field references are inspectable in their own rows,
+and object details list direct incoming bindings. The map does not compute
+reachability, collection eligibility, or garbage-collection timing.
+
+Strings remain inline values in this simulator; String objects and interning are
+not modeled. Returned frames disappear from the active stack. Selecting an item
+inspects the current snapshot, with an explicit absent-item message when its
+identity does not exist at that step. See [VISUALIZATION.md](VISUALIZATION.md).
