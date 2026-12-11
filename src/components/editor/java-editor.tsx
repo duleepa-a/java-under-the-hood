@@ -1,24 +1,80 @@
 "use client";
 
 import Editor, { loader } from "@monaco-editor/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { editor } from "monaco-editor";
 import { PlainTextEditor } from "./plain-text-editor";
 
 // Serve the installed Monaco assets locally, including its worker, without a CDN dependency.
 loader.config({ paths: { vs: "/monaco/vs" } });
 
-type JavaEditorProps = { source: string; onChange: (source: string) => void };
+type JavaEditorProps = {
+  source: string;
+  onChange: (source: string) => void;
+  highlightedLine: number | null;
+};
 
-export function JavaEditor({ source, onChange }: JavaEditorProps) {
+export function JavaEditor({
+  source,
+  onChange,
+  highlightedLine,
+}: JavaEditorProps) {
   const [editorStatus, setEditorStatus] = useState<
     "loading" | "ready" | "fallback"
   >("loading");
+  const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
+  const decorations = useRef<editor.IEditorDecorationsCollection | null>(null);
+  const immediateScroll = useRef<editor.ScrollType | undefined>(undefined);
+
+  useEffect(() => {
+    if (editorStatus !== "ready" || !editorRef.current || !decorations.current)
+      return;
+    const model = editorRef.current.getModel();
+    if (
+      highlightedLine === null ||
+      !model ||
+      highlightedLine > model.getLineCount()
+    ) {
+      decorations.current.clear();
+      return;
+    }
+    decorations.current.set([
+      {
+        range: {
+          startLineNumber: highlightedLine,
+          startColumn: 1,
+          endLineNumber: highlightedLine,
+          endColumn: 1,
+        },
+        options: {
+          isWholeLine: true,
+          className: "execution-source-line",
+          linesDecorationsClassName: "execution-source-gutter",
+        },
+      },
+    ]);
+    // Immediate reveal respects reduced-motion preferences and never moves keyboard focus.
+    editorRef.current.revealLineInCenterIfOutsideViewport(
+      highlightedLine,
+      immediateScroll.current,
+    );
+  }, [highlightedLine, editorStatus]);
   if (editorStatus === "fallback") {
-    return <PlainTextEditor source={source} onChange={onChange} />;
+    return (
+      <PlainTextEditor
+        source={source}
+        onChange={onChange}
+        highlightedLine={highlightedLine}
+      />
+    );
   }
 
   return (
-    <div className="monaco-container" aria-label="Java source editor">
+    <div
+      className="monaco-container"
+      aria-label="Java source editor"
+      data-execution-line={highlightedLine ?? undefined}
+    >
       <Editor
         height="100%"
         language="java"
@@ -56,7 +112,12 @@ export function JavaEditor({ source, onChange }: JavaEditorProps) {
             },
           })
         }
-        onMount={() => setEditorStatus("ready")}
+        onMount={(instance, monaco) => {
+          editorRef.current = instance;
+          decorations.current = instance.createDecorationsCollection();
+          immediateScroll.current = monaco.editor.ScrollType.Immediate;
+          setEditorStatus("ready");
+        }}
         options={{
           ariaLabel: "Java source code",
           // Use the established textarea input path; touch devices can use plain-text mode.

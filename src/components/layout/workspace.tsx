@@ -13,6 +13,7 @@ import { useWorkspace } from "@/features/workspace/application/use-workspace";
 import { useSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
 import { useExecution } from "@/features/execution/application/use-execution";
 import { RunStatus } from "@/components/execution/run-status";
+import type { MemorySelection } from "@/features/memory/domain/runtime-selection";
 
 export function Workspace() {
   const workspace = useWorkspace();
@@ -29,8 +30,16 @@ export function Workspace() {
   }
   function run() {
     workspace.setSelectedId(null);
+    workspace.selectRuntimeItem(null);
     void execution.run();
   }
+  function inspect(selection: MemorySelection | null) {
+    execution.pause();
+    workspace.selectRuntimeItem(selection);
+  }
+  const highlightedLine = execution.stale
+    ? null
+    : (execution.step?.event?.location.line ?? null);
   return (
     <>
       <a className="skip-link" href="#workspace">
@@ -66,7 +75,7 @@ export function Workspace() {
               Supported syntax
             </a>
           </p>
-          <span className="phase-badge">PHASE 03</span>
+          <span className="phase-badge">PHASE 04</span>
         </div>
         <RunStatus execution={execution} />
         <div className="workspace-panels">
@@ -75,6 +84,7 @@ export function Workspace() {
               source={workspace.source}
               onChange={changeSource}
               isEdited={workspace.isEdited}
+              highlightedLine={highlightedLine}
             />
             <ProgramOutput analysis={analysis} execution={execution} />
           </div>
@@ -88,6 +98,12 @@ export function Workspace() {
             isEdited={workspace.isEdited}
             analysis={analysis}
             execution={execution}
+            interaction={{
+              selection: workspace.runtimeSelection,
+              onSelect: inspect,
+              event: execution.step?.event ?? null,
+              step: execution.index,
+            }}
           />
         </div>
         <ExecutionToolbar execution={execution} />

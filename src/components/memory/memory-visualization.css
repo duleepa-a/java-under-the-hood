@@ -1,0 +1,327 @@
+.reference-map {
+  container-type: inline-size;
+}
+.reference-map-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 0 0 14px;
+}
+.reference-map-viewport {
+  overflow: auto;
+  max-height: 580px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #0e141e;
+}
+.reference-map-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 40px;
+  position: relative;
+  padding: 18px;
+  isolation: isolate;
+}
+.reference-map-canvas.no-stack-references {
+  grid-template-columns: 1fr;
+}
+.reference-sources,
+.reference-targets {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.graph-column-label {
+  margin: 0 0 4px;
+  color: #9aaec8;
+  font:
+    8px/1.7 Consolas,
+    monospace;
+  letter-spacing: 0.7px;
+}
+.reference-source {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+  min-width: 0;
+  border: 1px solid #314b4b;
+  background: #142423;
+  border-radius: 5px;
+  padding: 11px;
+  overflow-wrap: anywhere;
+}
+.reference-source strong {
+  display: block;
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  color: var(--teal);
+}
+.reference-source-method {
+  display: block;
+  color: #a2b5bb;
+  font-size: 9px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.reference-source > code {
+  display: block;
+  color: #acd7cf;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.reference-source:hover {
+  background: #1c302e;
+  border-color: var(--teal);
+}
+.reference-source[aria-pressed="true"] {
+  outline: 1px solid var(--teal);
+  outline-offset: 2px;
+}
+.reference-edges {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+.reference-edges marker path {
+  fill: var(--teal);
+}
+.reference-edge {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+.reference-edge-selected {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.reference-targets .runtime-card {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.runtime-item-heading {
+  display: inline-block;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.runtime-item-heading:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.runtime-card h4 {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.memory-card-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-left: auto;
+}
+.memory-change-badge,
+.memory-selection-badge {
+  display: inline-block;
+  font:
+    8px/1.5 Consolas,
+    monospace;
+  padding: 2px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.memory-change-badge {
+  color: #c5d8f5;
+  background: #263a55;
+  border: 1px solid #405c84;
+}
+.memory-selection-badge {
+  color: #a8d9d0;
+  background: #173330;
+  border: 1px solid #365b55;
+}
+.memory-affected {
+  border-color: #6e8ebb;
+  box-shadow: inset 3px 0 #6e8ebb;
+}
+.runtime-card.memory-selected {
+  border-color: var(--teal);
+  outline: 1px solid #5dafa2;
+  outline-offset: 2px;
+}
+.binding-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.binding-list li + li {
+  border-top: 1px solid var(--border);
+}
+.binding-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  padding: 10px 5px;
+  min-height: 48px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.binding-row > span {
+  min-width: 0;
+}
+.binding-row .field-type {
+  display: block;
+  font-size: 9px;
+}
+.binding-row:hover {
+  background: #202c3d;
+}
+.binding-row[aria-pressed="true"] {
+  border-color: #63988e;
+  background: #1c302f;
+}
+.binding-changed {
+  border-color: #526c93;
+  background: #1b2a40;
+}
+.binding-value-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  max-width: 62%;
+}
+.binding-value {
+  white-space: pre-wrap;
+  text-align: right;
+  font-size: 10px;
+}
+.frame-identity {
+  color: var(--muted);
+  font:
+    9px/1.8 Consolas,
+    monospace;
+  margin-bottom: 8px;
+}
+.frame-return-note {
+  margin: 14px 0;
+  color: #a8d2ca;
+  background: #152724;
+  border-left: 2px solid var(--teal);
+  padding: 9px;
+  font-size: 11px;
+}
+.runtime-inspector {
+  max-height: 310px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.inspection-facts {
+  display: grid;
+  gap: 8px;
+  margin: 13px 0 4px;
+  font-size: 10px;
+}
+.inspection-facts > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.65fr) minmax(0, 1.35fr);
+  gap: 15px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.inspection-facts dt {
+  color: var(--muted);
+}
+.inspection-facts dd {
+  margin: 0;
+  font-family: Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #bdcce2;
+}
+.runtime-legend {
+  flex-wrap: wrap;
+  column-gap: 15px;
+  row-gap: 7px;
+  line-height: 1.7;
+}
+.legend-reference {
+  color: var(--teal);
+}
+.legend-change {
+  display: inline-block;
+  width: 6px;
+  height: 8px;
+  border: 1px solid #9ab8df;
+  border-radius: 1px;
+  background: #263a55;
+}
+@container (max-width: 440px) {
+  .reference-map-canvas {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 15px 13px 15px 29px;
+  }
+  .reference-source {
+    padding: 10px 12px;
+  }
+  .reference-source-method {
+    margin-bottom: 3px;
+  }
+  .reference-source > code {
+    margin-top: 3px;
+  }
+  .reference-map-viewport {
+    max-height: 620px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .memory-created {
+    animation: memory-appear 180ms ease-out;
+  }
+  .value-updated {
+    animation: memory-value-update 240ms ease-out;
+  }
+  .reference-edge {
+    transition:
+      opacity 120ms,
+      stroke-width 120ms;
+  }
+}
+@keyframes memory-appear {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes memory-value-update {
+  from {
+    opacity: 0.25;
+    background: #314a6e;
+  }
+  to {
+    opacity: 1;
+    background: transparent;
+  }
+}

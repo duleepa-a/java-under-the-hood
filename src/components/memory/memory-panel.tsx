@@ -10,7 +10,11 @@ import { ItemInspector } from "./item-inspector";
 import type { LiveSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
 import { ClassOverview } from "@/components/source-analysis/class-overview";
 import type { ExecutionController } from "@/features/execution/application/use-execution";
-import { RuntimeView } from "@/components/execution/runtime-view";
+import { RuntimeView } from "./runtime-view";
+import { RuntimeInspector } from "./runtime-inspector";
+import { MemoryLegend } from "./memory-legend";
+import { EMPTY_MEMORY } from "@/features/execution/domain/execution";
+import type { RuntimeInteraction } from "./runtime-interaction";
 
 type MemoryPanelProps = {
   activeTab: MemoryTab;
@@ -22,6 +26,7 @@ type MemoryPanelProps = {
   isEdited: boolean;
   analysis: LiveSourceAnalysis;
   execution: ExecutionController;
+  interaction: RuntimeInteraction;
 };
 
 export function MemoryPanel({
@@ -34,6 +39,7 @@ export function MemoryPanel({
   isEdited,
   analysis,
   execution,
+  interaction,
 }: MemoryPanelProps) {
   const tab = MEMORY_TABS.find((item) => item.id === activeTab);
   const recorded = execution.result !== null || execution.running;
@@ -70,7 +76,9 @@ export function MemoryPanel({
           {activeTab !== "class-data" && recorded
             ? "Educational recorded state only. This is not physical JVM memory."
             : activeTab === "class-data"
-              ? "Source declarations only. Initializers are not current runtime values."
+              ? recorded
+                ? "Recorded static values and live source declarations are shown separately."
+                : "Source declarations only. Initializers are not current runtime values."
               : isEdited
                 ? "Source edited. These fixed samples do not reflect your changes."
                 : "Illustrative samples only. Your code has not been executed."}
@@ -89,12 +97,17 @@ export function MemoryPanel({
               <RuntimeView
                 state={execution.step?.state ?? null}
                 tab={activeTab}
+                interaction={interaction}
               />
             )}
             <ClassOverview analysis={analysis} />
           </>
         ) : recorded ? (
-          <RuntimeView state={execution.step?.state ?? null} tab={activeTab} />
+          <RuntimeView
+            state={execution.step?.state ?? null}
+            tab={activeTab}
+            interaction={interaction}
+          />
         ) : (
           <>
             <div className="region-heading">
@@ -156,23 +169,34 @@ export function MemoryPanel({
           </>
         )}
       </div>
+      {recorded && (
+        <RuntimeInspector
+          state={execution.step?.state ?? EMPTY_MEMORY}
+          selection={interaction.selection}
+          onClear={() => interaction.onSelect(null)}
+        />
+      )}
       {activeTab !== "class-data" && !recorded && (
         <ItemInspector item={selectedItem} onClose={() => onSelect(null)} />
       )}
-      <div className="memory-legend">
-        <span>
-          <i className="legend-heap" />
-          Heap objects
-        </span>
-        <span>
-          <i className="legend-stack" />
-          Stack frames
-        </span>
-        <span>
-          <i className="legend-class" />
-          Class data
-        </span>
-      </div>
+      {recorded ? (
+        <MemoryLegend />
+      ) : (
+        <div className="memory-legend">
+          <span>
+            <i className="legend-heap" />
+            Heap objects
+          </span>
+          <span>
+            <i className="legend-stack" />
+            Stack frames
+          </span>
+          <span>
+            <i className="legend-class" />
+            Class data
+          </span>
+        </div>
+      )}
     </section>
   );
 }

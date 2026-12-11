@@ -1,9 +1,11 @@
 export function PlainTextEditor({
   source,
   onChange,
+  highlightedLine = null,
 }: {
   source: string;
   onChange: (source: string) => void;
+  highlightedLine?: number | null;
 }) {
   return (
     <div className="editor-fallback">
@@ -16,6 +18,19 @@ export function PlainTextEditor({
         value={source}
         onChange={(event) => onChange(event.target.value)}
       />
+      {highlightedLine !== null && (
+        <div
+          className="plain-source-highlight"
+          role="region"
+          data-execution-line={highlightedLine}
+          aria-label="Selected recorded source line"
+        >
+          <span>Recorded line {highlightedLine}</span>
+          <pre>
+            <mark>{source.split("\n")[highlightedLine - 1] ?? ""}</mark>
+          </pre>
+        </div>
+      )}
     </div>
   );
 }

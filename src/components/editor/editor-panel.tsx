@@ -20,9 +20,15 @@ type EditorPanelProps = {
   source: string;
   onChange: (source: string) => void;
   isEdited: boolean;
+  highlightedLine: number | null;
 };
 
-export function EditorPanel({ source, onChange, isEdited }: EditorPanelProps) {
+export function EditorPanel({
+  source,
+  onChange,
+  isEdited,
+  highlightedLine,
+}: EditorPanelProps) {
   const [plainText, setPlainText] = useState(false);
   return (
     <section className="editor-panel" aria-labelledby="editor-heading">
@@ -57,9 +63,17 @@ export function EditorPanel({ source, onChange, isEdited }: EditorPanelProps) {
         </button>
       </div>
       {plainText ? (
-        <PlainTextEditor source={source} onChange={onChange} />
+        <PlainTextEditor
+          source={source}
+          onChange={onChange}
+          highlightedLine={highlightedLine}
+        />
       ) : (
-        <JavaEditor source={source} onChange={onChange} />
+        <JavaEditor
+          source={source}
+          onChange={onChange}
+          highlightedLine={highlightedLine}
+        />
       )}
       <div className="editor-status">
         <span>
@@ -69,7 +83,10 @@ export function EditorPanel({ source, onChange, isEdited }: EditorPanelProps) {
           <span className="separator">·</span> UTF-8
         </span>
         <span>
-          Java <span className="separator">·</span> Editable starter
+          Java <span className="separator">·</span>{" "}
+          {highlightedLine
+            ? `Recorded line ${highlightedLine}`
+            : "Editable source"}
         </span>
       </div>
     </section>

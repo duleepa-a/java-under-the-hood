@@ -1,0 +1,47 @@
+.monaco-container[data-execution-line] .execution-source-line {
+  background: #21334a;
+  border-top: 1px solid #395674;
+  border-bottom: 1px solid #395674;
+}
+.monaco-container[data-execution-line] .execution-source-gutter {
+  border-left: 3px solid #94bcf9;
+  margin-left: 3px;
+}
+.editor-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-fallback p {
+  margin-bottom: 0;
+}
+.editor-fallback textarea {
+  flex: 1;
+  min-height: 80px;
+  height: auto;
+}
+.plain-source-highlight {
+  max-height: 100px;
+  overflow: auto;
+  border-left: 2px solid var(--blue);
+  background: #182536;
+  padding: 8px 10px;
+}
+.plain-source-highlight > span {
+  color: var(--blue);
+  font:
+    9px Consolas,
+    monospace;
+}
+.plain-source-highlight pre {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    11px/1.7 Consolas,
+    monospace;
+}
+.plain-source-highlight mark {
+  background: #273d58;
+  color: #e0eafa;
+}
