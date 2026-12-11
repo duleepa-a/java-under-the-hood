@@ -34,6 +34,10 @@ See [SIMULATION.md](SIMULATION.md) for exact grammar restrictions, defaults,
 source/runtime boundaries, diagnostic behavior, and recording limits. The live
 source overview accepts broader declarations than the simulator.
 
+The Phase 5 chooser includes supported teaching examples plus explicitly labelled
+unsupported arrays and an incomplete null-access run. Loading those examples
+does not expand the language boundary. See [QUALITY.md](QUALITY.md).
+
 ## Out of scope initially
 
 - Full Java language compatibility.

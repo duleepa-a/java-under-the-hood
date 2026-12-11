@@ -138,7 +138,7 @@ Support only the subset described in `MVP_SCOPE.md`.
 - Stack reference arrows use measured SVG endpoints, update on resize, and converge on one card for aliases. Null and missing targets create no arrows. Static/field references remain inspectable separately; no GC/reachability claims are made.
 - Monaco highlights the selected event line and gutter; plain-text mode provides a marked source excerpt. Stale source suppresses highlighting. Affected items have labels/borders, brief transitions respect reduced motion, and the legend explains logical areas.
 - Lint, strict type-check, 99 unit/component tests, production build, formatting, and 12 desktop/mobile production browser checks passed. Browser checks verify actual arrow geometry before/after resize, alias/null transitions, source-line position, keyboard inspection, and reduced motion. Desktop/mobile captures were reviewed.
-- See [VISUALIZATION.md](VISUALIZATION.md). The simulator subset is unchanged. Phase 5 remains the next milestone; backend and JVM instrumentation remain future work.
+- See [VISUALIZATION.md](VISUALIZATION.md). The simulator subset is unchanged. At the end of Phase 4, quality work remained next; see the Phase 5 completion notes below.
 
 **Acceptance criteria**
 - The selected execution step and highlighted source line agree.
@@ -148,14 +148,23 @@ Support only the subset described in `MVP_SCOPE.md`.
 
 ## Phase 5 — Quality and usability
 
-- [ ] Add unit tests for parser/analysis and simulator.
-- [ ] Add component tests for execution controls and memory panels.
-- [ ] Add an end-to-end happy path for the starter example.
-- [ ] Check keyboard navigation and contrast.
-- [ ] Add helpful errors for invalid or unsupported input.
-- [ ] Add sample programs for static fields, constructors, method calls, arrays, and aliasing.
-- [ ] Document exact supported syntax and known limitations.
-- [ ] Check performance with a moderately sized example.
+- [x] Add unit tests for parser/analysis and simulator.
+- [x] Add component tests for execution controls and memory panels.
+- [x] Add an end-to-end happy path for the starter example.
+- [x] Check keyboard navigation and contrast.
+- [x] Add helpful errors for invalid or unsupported input.
+- [x] Add sample programs for static fields, constructors, method calls, arrays, and aliasing.
+- [x] Document exact supported syntax and known limitations.
+- [x] Check performance with a moderately sized example.
+
+**Phase 5 implementation notes**
+- Earlier parser, simulator, timeline, and starter coverage is retained. Seven catalog examples add verified static-state, constructor, method-frame, alias/null, unsupported-array, and incomplete-null-access lessons. The arrays example is explicitly a blocked limitation demonstration, not new execution support.
+- The responsive chooser previews without editing source. Loading clears the old recording and protects source edits with an inline prompt and managed focus. Restore example uses the loaded lesson; Reset preserves source.
+- New runs reopen collapsed output. Typed diagnostic categories retain their original messages/locations and add recovery guidance. Supported-syntax links open the native disclosure.
+- Browser checks exercise keyboard entry/selection/cancellation, memory-tab navigation, readable rendered text/background pairs at 4.5:1, narrow layouts, and absence of console errors. This is a targeted review, not an accessibility certification.
+- A 3,117-character supported program records 48 objects and 244 timeline steps; repeated recording, final rendering, 48 live arrows, and reversal are checked on desktop/mobile viewport emulation. Raw local timing observations are attached to browser results and summarized in [QUALITY.md](QUALITY.md); no hardware-independent timing claim is made.
+- Lint, strict type-check, 108 unit/component tests, production build, formatting, and 16 production browser checks passed. Example chooser screenshots were visually reviewed.
+- Exact language boundaries remain in [SIMULATION.md](SIMULATION.md), [SOURCE_ANALYSIS.md](SOURCE_ANALYSIS.md), and [MVP_SCOPE.md](MVP_SCOPE.md). No new dependencies, backend, JVM instrumentation, array execution, or raised resource limits were introduced. Phase 6 remains unstarted and requires a separate execution/sandbox design.
 
 **Acceptance criteria**
 - Core behavior is covered by automated tests.

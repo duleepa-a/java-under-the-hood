@@ -129,3 +129,13 @@ Tablet/mobile:
 - Sufficient contrast.
 - Do not communicate state through color alone.
 - Respect reduced-motion preferences.
+
+## Implemented example workflow
+
+The Phase 5 chooser previews a lesson before Load example replaces source and
+clears the recording. An inline prompt protects edits and returns focus to Load
+example after cancellation or replacement. The loaded lesson appears in the
+workspace heading and file label; Restore example restores that lesson.
+Unsupported arrays and an incomplete null-access lesson are labelled explicitly.
+A new Run reopens diagnostics, with recovery guidance and a link that opens the
+supported-syntax disclosure. See [QUALITY.md](QUALITY.md) for verified flows.

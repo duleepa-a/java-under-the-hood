@@ -228,6 +228,19 @@ the selected event location and are suppressed for mismatched source revisions.
 Memory and editor-specific styles live beside those components. See
 [VISUALIZATION.md](VISUALIZATION.md) for interaction and accessibility details.
 
+## Implemented Phase 5 usability
+
+`features/examples/application/` contains a typed source catalog, independent of
+the interpreter. The workspace controller tracks the loaded example and compares
+source against it for edit detection. Loading an example resets the recording
+and preview; restoring source and resetting execution remain distinct actions.
+
+`components/examples/` owns chooser preview and the inline edit-replacement
+prompt. Output collapse is keyed to the current run result, so a new result is
+visible without an effect that duplicates execution state. Diagnostic recovery
+text is presentation-only and does not alter adapter diagnostics or snapshots.
+See [QUALITY.md](QUALITY.md) for behavior and verification.
+
 ## Future JVM backend
 
 A future backend may use JDI or Java agent instrumentation. It should translate observations into the same event contract where possible.

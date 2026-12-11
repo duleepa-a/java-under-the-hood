@@ -23,6 +23,11 @@ source. Reset clears the recording, selection, and diagnostics, restores the
 sample preview, and preserves editor content. Restore example changes source
 separately. Nothing is persisted across page reloads.
 
+Phase 5 adds a teaching-example chooser. Loading a lesson clears the recording;
+Restore example returns to the loaded lesson. An arrays lesson intentionally
+demonstrates a blocked run, and a null-access lesson demonstrates an incomplete
+prefix. Neither extends this subset. See [QUALITY.md](QUALITY.md).
+
 ## Exact supported syntax
 
 - Exactly one ordinary top-level class, optionally `public`, without packages,

@@ -6,7 +6,7 @@ JVM Lens is an educational web application for exploring Java's runtime behavior
 
 > Accuracy principle: JVM Lens visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
 
-## Current milestone: Phase 4
+## Current milestone: Phase 5
 
 Run now records a deterministic educational simulation of a deliberately narrow
 Java subset in your browser. Step Forward/Back, Play/Pause, playback speed, and a
@@ -21,6 +21,13 @@ the current snapshot. Recorded source lines and affected items are highlighted;
 short transitions respect reduced motion. The responsive map draws stack arrows
 only, with field/static references available for inspection separately. See
 [the visualization contract](Docs/VISUALIZATION.md).
+
+The example chooser now offers lessons for static state, constructors, method
+frames, aliasing/null, and explicit failure cases. Previewing does not replace
+source; loading protects edits with a replacement prompt and clears the old run.
+Restore example uses the loaded lesson. Arrays are labelled unsupported and
+demonstrate a blocked run. Failed-run diagnostics reopen the output panel and
+explain how to recover. See [quality checks and performance observations](Docs/QUALITY.md).
 
 The starter creates two Student objects, assigns their names through constructor
 frames, stores local references, and updates the shared university field. The
@@ -93,11 +100,13 @@ traces are written to the ignored `test-results/` directory.
 src/app/                         App Router entry points and design tokens/styles
 src/components/layout/           Header and workspace composition
 src/components/editor/           Monaco integration and editor chrome
+src/components/examples/         Example chooser and edit-protection prompt
 src/components/memory/           Object/frame cards, reference map, tabs, inspectors
 src/components/execution/        Timeline, run status, and output
 src/components/source-analysis/ Live declarations and source diagnostics
 src/features/source-analysis/   Domain contract, debounced hook, Java CST adapter
 src/features/execution/         Typed events/reducer, timeline hook, bounded simulator
+src/features/examples/          Typed teaching-program catalog
 src/features/workspace/application/  Small coordinating state hook
 src/features/memory/domain/      Selection, references, inspection, presentation models
 src/features/memory/application/ Explicit static sample fixtures
@@ -115,8 +124,10 @@ subset validation, statement/expression lowering, binding access, and recording
 have focused modules. No backend or JVM instrumentation has been introduced.
 
 Reset clears the recording and restores the Heap tab, sample visibility, and
-empty selection while preserving edited source. Restore example explicitly replaces the editor content
-with the starter program. Source is held in memory and is lost on page reload.
+empty selection while preserving edited source. Restore example explicitly
+replaces the editor content with the loaded example. Loading another example
+clears the recording and asks before replacing edits. Source is held in memory
+and is lost on page reload.
 
 ## Dependency choices
 
@@ -136,12 +147,12 @@ The Java parser currently pins older Lodash releases. Compatible overrides for
 `lodash` and `lodash-es` select patched 4.18.x releases. Revisit these overrides
 when the parser updates its dependency pins.
 
-## Next: Phase 5
+## Next: Phase 6 planning
 
-Continue quality and usability work: broaden keyboard/contrast review, measure
-performance with larger supported examples, and improve the sample-program
-experience within the documented subset. Arrays require separate simulator work.
-This implementation stops at Phase 4; JVM execution remains a future milestone.
+Phase 5 completes the simulator usability milestone. Any JVM-backed execution
+needs a separate tracing/protocol and isolated-sandbox design before implementation.
+Arrays and other language extensions also need dedicated simulator work. No
+execution service or JVM instrumentation has been introduced.
 
 ## Product goals
 
@@ -164,6 +175,7 @@ This implementation stops at Phase 4; JVM execution remains a future milestone.
 - [SOURCE_ANALYSIS.md](./Docs/SOURCE_ANALYSIS.md) — implemented parser strategy and limits.
 - [SIMULATION.md](./Docs/SIMULATION.md) — implemented execution subset, model, and bounds.
 - [VISUALIZATION.md](./Docs/VISUALIZATION.md) — recorded reference map, inspection, and source feedback.
+- [QUALITY.md](./Docs/QUALITY.md) — examples, accessibility review, recovery, and performance observations.
 - [CODEX_PROMPT.md](./Docs/CODEX_PROMPT.md) — initial prompt to give Codex.
 
 ## Suggested first implementation

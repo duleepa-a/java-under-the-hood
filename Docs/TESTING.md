@@ -4,7 +4,7 @@
 
 Tests should protect the educational correctness of the memory model, not merely check that components render.
 
-## Current Phase 0–4 coverage
+## Current Phase 0–5 coverage
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
 `npm run format:check` from the repository root. The original workspace tests
@@ -57,7 +57,7 @@ keyboard timeline seeking, Play/Pause/speed, aliasing, output, source edits,
 blocked loops, null-access diagnostics, and reset. Browser tests use one worker
 to keep memory use bounded and capture runtime screenshots for visual review.
 
-Phase 4 brings the total to 99 unit/component tests and 12 production browser
+Phase 4 completed with 99 unit/component tests and 12 production browser
 checks. Domain tests cover alias targets, null/missing references, selection owner
 identity, current-snapshot inspector facts, and event targeting. Workspace tests
 exercise mutation/reversal, missing selection, frame order/return, keyboard
@@ -69,6 +69,28 @@ reference-to-null transitions, and inspect through keyboard controls. They check
 Monaco decoration position against the actual source line, the plain-text marked
 excerpt, stale-source clearing, and reduced-motion animation suppression.
 Reference-map and source-highlight screenshots are saved for visual review.
+
+Phase 5 brings the total to 108 unit/component tests and 16 production browser
+checks. Every supported teaching example is executed through the actual simulator
+and independently analyzed for declarations, with expected output checked.
+Unsupported arrays must produce no runtime state; the null-access lesson must
+retain only the valid prefix. Workspace tests cover preview without replacement,
+edit confirmation/cancellation and focus, loading/reset, reopening collapsed
+diagnostics, and recovery through a supported program.
+
+The new browser scenario verifies the skip link, native chooser arrow keys and
+Tab/Enter activation, replacement prompt, loaded-example restoration, failure
+recovery, supported-help disclosure, memory-tab keys, focused control styling,
+representative text contrast pairs, and 320px/768px layouts. It fails on browser
+console errors as well as uncaught exceptions. This is a targeted accessibility
+review, not a complete audit.
+
+A performance scenario runs a 48-object/244-step supported program four times
+per viewport, verifies final output, 48 live arrows, and reversal, and attaches
+raw interaction timings as JSON. Timing thresholds are deliberately absent;
+results include automation overhead and mobile viewport emulation is not physical
+phone hardware. See [QUALITY.md](QUALITY.md) for observations and reproduction.
+On constrained machines, run the unit suite and production build sequentially.
 
 JVM-backed execution/integration tests remain future work. These tests establish
 the documented educational subset, not arbitrary Java execution or compiler
