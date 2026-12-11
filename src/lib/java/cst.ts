@@ -1,5 +1,5 @@
 import type { CstElement, CstNode, IToken } from "java-parser";
-import type { SourceLocation } from "../domain/source-analysis";
+import type { SourceLocation } from "@/features/source-analysis/domain/source-analysis";
 
 export function isNode(
   element: CstElement,

@@ -1249,3 +1249,137 @@ h1 > span {
     width: 40%;
   }
 }
+
+/* Recorded runtime state is kept separate from both source declarations and demo fixtures. */
+.run-status {
+  margin: -6px 0 16px;
+  padding: 9px 13px;
+  border-left: 2px solid var(--teal);
+  background: #14211f;
+  color: #abc9c2;
+  font-size: 11px;
+}
+.run-stale {
+  background: #251f16;
+  color: #d6bf97;
+  border-color: #b99556;
+}
+.runtime-view {
+  margin-bottom: 24px;
+}
+.runtime-view .source-overview-heading h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+.runtime-view-caption {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 10px 0 17px;
+}
+.runtime-card {
+  border: 1px solid var(--border);
+  background: #151c28;
+  border-radius: 5px;
+  padding: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.runtime-card h4 {
+  font:
+    12px/1.7 Consolas,
+    monospace;
+  color: var(--region, var(--blue));
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.runtime-bindings th:nth-child(2) {
+  width: 55%;
+}
+.runtime-bindings td > code {
+  white-space: pre-wrap;
+}
+.runtime-reference {
+  color: var(--teal);
+}
+.runtime-empty {
+  padding: 28px 12px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+.output-row pre {
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    11px/1.7 Consolas,
+    monospace;
+  color: #b5d8bc;
+}
+.timeline-scrubber {
+  width: 100%;
+  min-width: 30px;
+  flex: 1;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.timeline-scrubber:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.timeline-scrubber:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.execution-explanation {
+  display: flex;
+  gap: 14px;
+  padding: 12px 17px;
+  border: 1px solid var(--border);
+  border-top: none;
+  background: #101721;
+  color: #a7b7ce;
+  font-size: 11px;
+}
+.execution-explanation > span {
+  color: var(--blue);
+  min-width: 70px;
+  font:
+    10px/1.8 Consolas,
+    monospace;
+}
+.simulation-help {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 18px;
+}
+.simulation-help summary {
+  cursor: pointer;
+  color: #b0c0d9;
+  width: fit-content;
+}
+.simulation-help summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.simulation-help p {
+  max-width: 1000px;
+  padding: 12px 0;
+  line-height: 1.9;
+}
+@media (max-width: 760px) {
+  .runtime-card {
+    padding: 12px;
+  }
+  .execution-explanation {
+    gap: 9px;
+  }
+  .simulation-help {
+    margin-bottom: 4px;
+  }
+}

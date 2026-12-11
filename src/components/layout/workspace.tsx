@@ -11,10 +11,26 @@ import {
 import { ProgramOutput } from "@/components/execution/program-output";
 import { useWorkspace } from "@/features/workspace/application/use-workspace";
 import { useSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
+import { useExecution } from "@/features/execution/application/use-execution";
+import { RunStatus } from "@/components/execution/run-status";
 
 export function Workspace() {
   const workspace = useWorkspace();
   const analysis = useSourceAnalysis(workspace.source);
+  const execution = useExecution(workspace.source);
+
+  function changeSource(source: string) {
+    execution.pause();
+    workspace.setSource(source);
+  }
+  function reset() {
+    execution.reset();
+    workspace.resetPreview();
+  }
+  function run() {
+    workspace.setSelectedId(null);
+    void execution.run();
+  }
   return (
     <>
       <a className="skip-link" href="#workspace">
@@ -33,25 +49,34 @@ export function Workspace() {
             </h1>
             <p>Write code. Explore the concepts. Connect the dots.</p>
           </div>
-          <RunActions onReset={workspace.resetPreview} />
+          <RunActions
+            execution={execution}
+            onRun={run}
+            onReset={reset}
+            emptySource={!workspace.source.trim()}
+          />
         </div>
         <div className="preview-banner">
           <FlaskConical size={16} />
-          <p id="execution-unavailable">
-            <strong>Live source analysis</strong>
-            <span className="separator">/</span>Class Data follows your code.
-            Heap and Stack are samples. Execution arrives in Phase 3.
+          <p id="simulation-scope">
+            <strong>Educational simulation</strong>
+            <span className="separator">/</span>A limited Java subset, modeled
+            in your browser. No Java runtime is connected.{" "}
+            <a href="#simulation-help" className="text-link">
+              Supported syntax
+            </a>
           </p>
-          <span className="phase-badge">PHASE 02</span>
+          <span className="phase-badge">PHASE 03</span>
         </div>
+        <RunStatus execution={execution} />
         <div className="workspace-panels">
           <div className="source-column">
             <EditorPanel
               source={workspace.source}
-              onChange={workspace.setSource}
+              onChange={changeSource}
               isEdited={workspace.isEdited}
             />
-            <ProgramOutput analysis={analysis} />
+            <ProgramOutput analysis={analysis} execution={execution} />
           </div>
           <MemoryPanel
             activeTab={workspace.activeTab}
@@ -62,16 +87,36 @@ export function Workspace() {
             onToggleSamples={workspace.toggleSamples}
             isEdited={workspace.isEdited}
             analysis={analysis}
+            execution={execution}
           />
         </div>
-        <ExecutionToolbar />
+        <ExecutionToolbar execution={execution} />
+        <details id="simulation-help" className="simulation-help">
+          <summary>Supported simulation subset</summary>
+          <p>
+            One ordinary class with public static void main(String[] args).
+            Values: int (decimal literals), boolean, String, same-class
+            references and null. Literal field initializers, initialized locals,
+            direct assignments, one constructor, uniquely named void methods
+            with simple arguments, and System.out.println of supported values.
+            No arithmetic, branching, loops, arrays beyond the opaque main
+            argument, inheritance, libraries, overloads, or non-void methods.
+            Strings are shown inline; their object identities and interning are
+            not modeled. Source limit: 50,000 characters. Recording limits: 600
+            states, 64 objects, 16 frames, and 20,000 output characters. Invalid
+            or unsupported programs are blocked; failed runs are labelled
+            incomplete.
+          </p>
+        </details>
         <footer id="about" className="workspace-footer">
           <span>
             <span className="status-dot" />
             Educational logical model<span className="footer-divider">/</span>No
             Java runtime connected
           </span>
-          <p>Live declarations + sample memory · Not physical JVM memory</p>
+          <p>
+            Live declarations + educational simulation · Not physical JVM memory
+          </p>
         </footer>
       </main>
     </>

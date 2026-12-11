@@ -61,7 +61,7 @@ describe("frontend workspace", () => {
     expect(
       screen.getByRole("button", { name: "Inspect Student Object #1" }),
     ).toBeVisible();
-    expect(screen.getByRole("button", { name: /Run/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Run/ })).toBeEnabled();
   });
 
   it("shows unsupported expression diagnostics alongside useful declarations", async () => {
@@ -76,16 +76,14 @@ describe("frontend workspace", () => {
     expect(screen.getByText("1 + 2")).toBeVisible();
     expect(screen.getByText("Expression · not evaluated")).toBeVisible();
   });
-  it("clearly labels samples and keeps execution unavailable", () => {
+  it("labels pre-run samples and disables timeline controls until Run", () => {
     render(<Workspace />);
     expect(screen.getByText("Simulation")).toBeVisible();
     expect(screen.getByText(/Illustrative samples only/)).toBeVisible();
-    expect(screen.getByRole("button", { name: /Run/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Run/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Step back/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: /Step forward/ })).toBeDisabled();
-    expect(
-      screen.getByRole("button", { name: /Play or pause/ }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Play" })).toBeDisabled();
     expect(screen.getByLabelText(/Playback speed/)).toBeDisabled();
   });
 
@@ -126,7 +124,7 @@ describe("frontend workspace", () => {
     expect(await screen.findByText(/Your editor is empty/)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Hide samples" }));
     expect(screen.getByText("No memory state to display")).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Reset preview" }));
+    await user.click(screen.getByRole("button", { name: "Reset" }));
     expect(
       screen.getByRole("button", { name: "Inspect Student Object #1" }),
     ).toBeVisible();

@@ -15,7 +15,7 @@ import {
   location,
   sourceText,
   tokens,
-} from "./cst-helpers";
+} from "@/lib/java/cst";
 import { readInitializer } from "./field-initializer";
 import { unsupportedDiagnostics } from "./unsupported-syntax";
 

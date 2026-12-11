@@ -9,6 +9,8 @@ import { SampleCard } from "./sample-card";
 import { ItemInspector } from "./item-inspector";
 import type { LiveSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
 import { ClassOverview } from "@/components/source-analysis/class-overview";
+import type { ExecutionController } from "@/features/execution/application/use-execution";
+import { RuntimeView } from "@/components/execution/runtime-view";
 
 type MemoryPanelProps = {
   activeTab: MemoryTab;
@@ -19,6 +21,7 @@ type MemoryPanelProps = {
   onToggleSamples: () => void;
   isEdited: boolean;
   analysis: LiveSourceAnalysis;
+  execution: ExecutionController;
 };
 
 export function MemoryPanel({
@@ -30,8 +33,10 @@ export function MemoryPanel({
   onToggleSamples,
   isEdited,
   analysis,
+  execution,
 }: MemoryPanelProps) {
   const tab = MEMORY_TABS.find((item) => item.id === activeTab);
+  const recorded = execution.result !== null || execution.running;
   const items = activeTab === "class-data" ? [] : SAMPLE_MEMORY[activeTab];
   const selectedItem = showSamples
     ? items.find((item) => item.id === selectedId)
@@ -49,18 +54,26 @@ export function MemoryPanel({
         <span
           className={activeTab === "class-data" ? "live-label" : "sample-label"}
         >
-          {activeTab === "class-data" ? "LIVE SOURCE" : "SAMPLE DATA"}
+          {activeTab === "class-data"
+            ? recorded
+              ? "SOURCE + RECORDED"
+              : "LIVE SOURCE"
+            : recorded
+              ? "SIMULATION"
+              : "SAMPLE DATA"}
         </span>
       </div>
       <MemoryTabs activeTab={activeTab} onSelect={onTabSelect} />
       <div className="sample-notice">
         <Info size={14} />
         <span>
-          {activeTab === "class-data"
-            ? "Source declarations only. Initializers are not current runtime values."
-            : isEdited
-              ? "Source edited. These fixed samples do not reflect your changes."
-              : "Illustrative samples only. Your code has not been executed."}
+          {activeTab !== "class-data" && recorded
+            ? "Educational recorded state only. This is not physical JVM memory."
+            : activeTab === "class-data"
+              ? "Source declarations only. Initializers are not current runtime values."
+              : isEdited
+                ? "Source edited. These fixed samples do not reflect your changes."
+                : "Illustrative samples only. Your code has not been executed."}
         </span>
       </div>
       <div
@@ -71,7 +84,17 @@ export function MemoryPanel({
         className="memory-content"
       >
         {activeTab === "class-data" ? (
-          <ClassOverview analysis={analysis} />
+          <>
+            {recorded && (
+              <RuntimeView
+                state={execution.step?.state ?? null}
+                tab={activeTab}
+              />
+            )}
+            <ClassOverview analysis={analysis} />
+          </>
+        ) : recorded ? (
+          <RuntimeView state={execution.step?.state ?? null} tab={activeTab} />
         ) : (
           <>
             <div className="region-heading">
@@ -133,7 +156,7 @@ export function MemoryPanel({
           </>
         )}
       </div>
-      {activeTab !== "class-data" && (
+      {activeTab !== "class-data" && !recorded && (
         <ItemInspector item={selectedItem} onClose={() => onSelect(null)} />
       )}
       <div className="memory-legend">

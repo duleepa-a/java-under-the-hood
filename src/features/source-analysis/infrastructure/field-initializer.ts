@@ -1,6 +1,6 @@
 import type { CstNode } from "java-parser";
 import type { FieldInitializer } from "../domain/source-analysis";
-import { sourceText, tokens } from "./cst-helpers";
+import { sourceText, tokens } from "@/lib/java/cst";
 
 const NUMERIC_LITERALS = new Set([
   "DecimalLiteral",

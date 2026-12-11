@@ -1,6 +1,6 @@
 import type { CstNode } from "java-parser";
 import type { SourceDiagnostic } from "../domain/source-analysis";
-import { location, walk } from "./cst-helpers";
+import { location, walk } from "@/lib/java/cst";
 
 const UNSUPPORTED_RULES: Readonly<Record<string, string>> = {
   packageDeclaration: "Package declarations are not resolved",
