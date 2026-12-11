@@ -2,7 +2,6 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { PlainTextEditor } from "./plain-text-editor";
 import { Code2, FileCode2, RotateCcw } from "lucide-react";
-import { STARTER_SOURCE } from "@/lib/constants/starter-source";
 
 const JavaEditor = dynamic(
   () => import("./java-editor").then((module) => module.JavaEditor),
@@ -21,6 +20,8 @@ type EditorPanelProps = {
   onChange: (source: string) => void;
   isEdited: boolean;
   highlightedLine: number | null;
+  fileName: string;
+  onRestore: () => void;
 };
 
 export function EditorPanel({
@@ -28,6 +29,8 @@ export function EditorPanel({
   onChange,
   isEdited,
   highlightedLine,
+  fileName,
+  onRestore,
 }: EditorPanelProps) {
   const [plainText, setPlainText] = useState(false);
   return (
@@ -49,14 +52,14 @@ export function EditorPanel({
       <div className="file-bar">
         <span className="file-tab">
           <FileCode2 size={15} />
-          <span>Student.java</span>
+          <span>{fileName}</span>
           {isEdited && <span className="edited-dot" aria-label="Modified" />}
         </span>
         <button
           className="subtle-button"
           disabled={!isEdited}
-          onClick={() => onChange(STARTER_SOURCE)}
-          title="Replace editor content with the starter example"
+          onClick={onRestore}
+          title="Replace editor content with the loaded example"
         >
           <RotateCcw size={13} />
           Restore example

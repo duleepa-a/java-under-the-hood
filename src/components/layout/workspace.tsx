@@ -14,6 +14,8 @@ import { useSourceAnalysis } from "@/features/source-analysis/application/use-so
 import { useExecution } from "@/features/execution/application/use-execution";
 import { RunStatus } from "@/components/execution/run-status";
 import type { MemorySelection } from "@/features/memory/domain/runtime-selection";
+import { ExamplePicker } from "@/components/examples/example-picker";
+import type { ExampleProgram } from "@/features/examples/application/example-programs";
 
 export function Workspace() {
   const workspace = useWorkspace();
@@ -33,6 +35,10 @@ export function Workspace() {
     workspace.selectRuntimeItem(null);
     void execution.run();
   }
+  function loadExample(example: ExampleProgram) {
+    execution.reset();
+    workspace.loadExample(example);
+  }
   function inspect(selection: MemorySelection | null) {
     execution.pause();
     workspace.selectRuntimeItem(selection);
@@ -51,7 +57,7 @@ export function Workspace() {
           <div>
             <div className="workspace-breadcrumb">
               LEARNING WORKSPACE <ArrowRight size={12} />
-              <span>01 / Objects & static fields</span>
+              <span>Loaded / {workspace.example.title}</span>
             </div>
             <h1>
               Java, made visible<span>.</span>
@@ -71,13 +77,18 @@ export function Workspace() {
             <strong>Educational simulation</strong>
             <span className="separator">/</span>A limited Java subset, modeled
             in your browser. No Java runtime is connected.{" "}
-            <a href="#simulation-help" className="text-link">
+            <a href="#simulation-help-content" className="text-link">
               Supported syntax
             </a>
           </p>
-          <span className="phase-badge">PHASE 04</span>
+          <span className="phase-badge">PHASE 05</span>
         </div>
         <RunStatus execution={execution} />
+        <ExamplePicker
+          current={workspace.example}
+          isEdited={workspace.isEdited}
+          onLoad={loadExample}
+        />
         <div className="workspace-panels">
           <div className="source-column">
             <EditorPanel
@@ -85,6 +96,8 @@ export function Workspace() {
               onChange={changeSource}
               isEdited={workspace.isEdited}
               highlightedLine={highlightedLine}
+              fileName={workspace.example.fileName}
+              onRestore={() => changeSource(workspace.example.source)}
             />
             <ProgramOutput analysis={analysis} execution={execution} />
           </div>
@@ -109,7 +122,7 @@ export function Workspace() {
         <ExecutionToolbar execution={execution} />
         <details id="simulation-help" className="simulation-help">
           <summary>Supported simulation subset</summary>
-          <p>
+          <p id="simulation-help-content" tabIndex={-1}>
             One ordinary class with public static void main(String[] args).
             Values: int (decimal literals), boolean, String, same-class
             references and null. Literal field initializers, initialized locals,

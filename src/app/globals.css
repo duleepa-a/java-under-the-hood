@@ -59,6 +59,15 @@ textarea:focus-visible,
   outline: 2px solid var(--blue);
   outline-offset: 4px;
 }
+summary:focus-visible,
+main:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.diagnostic-recovery {
+  color: var(--muted);
+  margin-top: 5px;
+}
 button {
   color: inherit;
 }

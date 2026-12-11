@@ -3,6 +3,8 @@ import { Terminal, ChevronDown, ChevronUp } from "lucide-react";
 import type { LiveSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
 import { SourceDiagnostics } from "@/components/source-analysis/source-diagnostics";
 import type { ExecutionController } from "@/features/execution/application/use-execution";
+import type { SimulationResult } from "@/features/execution/domain/execution";
+import { RunDiagnostics } from "./run-diagnostics";
 
 export function ProgramOutput({
   analysis,
@@ -11,7 +13,11 @@ export function ProgramOutput({
   analysis: LiveSourceAnalysis;
   execution: ExecutionController;
 }) {
-  const [expanded, setExpanded] = useState(true);
+  // A new result opens output again, so a previously collapsed panel cannot hide a failed run.
+  const [collapsedFor, setCollapsedFor] = useState<
+    SimulationResult | null | undefined
+  >(undefined);
+  const expanded = collapsedFor !== execution.result;
   return (
     <section className="output-panel" aria-labelledby="output-heading">
       <div className="panel-heading">
@@ -21,7 +27,9 @@ export function ProgramOutput({
         </h2>
         <button
           className="icon-button"
-          onClick={() => setExpanded(!expanded)}
+          onClick={() =>
+            setCollapsedFor(expanded ? execution.result : undefined)
+          }
           aria-expanded={expanded}
           aria-controls="output-content"
           aria-label={expanded ? "Collapse output" : "Expand output"}
@@ -54,21 +62,7 @@ export function ProgramOutput({
             <div className="output-row">
               <span className="output-channel diagnostic">RUN</span>
               {execution.result.diagnostics.length ? (
-                <ul className="source-diagnostics" aria-label="Run diagnostics">
-                  {execution.result.diagnostics.map((diagnostic, index) => (
-                    <li key={index} className="diagnostic-error">
-                      <span className="diagnostic-severity">
-                        {diagnostic.kind}
-                      </span>
-                      <div>
-                        {diagnostic.location
-                          ? `Line ${diagnostic.location.line}, column ${diagnostic.location.column}: `
-                          : ""}
-                        {diagnostic.message}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <RunDiagnostics diagnostics={execution.result.diagnostics} />
               ) : (
                 <p>
                   Simulation recorded. Output above belongs to the selected

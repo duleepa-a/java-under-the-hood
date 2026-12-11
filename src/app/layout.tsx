@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "@/components/memory/memory-visualization.css";
 import "@/components/editor/execution-highlight.css";
+import "@/components/examples/example-picker.css";
 
 export const metadata: Metadata = {
   title: "JVM Lens · Java, made visible",
   description:
-    "Explore Java memory concepts in a clear, educational workspace. Phase 1 frontend preview.",
+    "Explore Java objects, references, stack frames, and static state through a bounded educational simulation.",
 };
 
 export default function RootLayout({
