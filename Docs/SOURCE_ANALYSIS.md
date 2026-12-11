@@ -55,7 +55,8 @@ are never evaluated. A field declared without an initializer is labelled
 - Method bodies are parsed for syntax but never analyzed for behavior. Common
   loops, conditionals, lambdas, switch constructs, exception handling, and
   synchronized blocks receive additional warnings. This warning list is not a
-  complete Java execution-support checker. No source is currently executable.
+  complete Java execution-support checker. The separate Phase 3 simulator
+  validates its own narrower subset; see [SIMULATION.md](SIMULATION.md).
 - This is not `javac`: unresolved names, duplicate declarations, return paths,
   illegal modifier combinations, and type incompatibilities are not validated.
   Newer syntax unsupported by the parser may be reported as a parse failure.
@@ -70,11 +71,12 @@ are never evaluated. A field declared without an initializer is labelled
 
 ## UI boundary
 
-Class Data shows **Live source**, not sample runtime state. Heap and Stack remain
-explicitly labelled fixed examples independent of current source. Their sample
-visibility toggle does not hide the live declarations. Source diagnostics appear
-below the editor separately from program output. Run and playback stay disabled
-until Phase 3. No backend, Java process, or JVM instrumentation is involved.
+Class Data shows **Live source** separately from recorded runtime state. Before
+Run, Heap and Stack are explicitly labelled fixed examples independent of current
+source; their sample visibility toggle does not hide live declarations. Phase 3
+adds a separate recorded-state section after Run. Source diagnostics appear below
+the editor separately from simulation diagnostics and selected-step output.
+No backend, Java process, or JVM instrumentation is involved.
 
 The editor offers a persistent **Use plain-text editor** toggle that preserves
 source and live analysis when switching modes. This is recommended for touch

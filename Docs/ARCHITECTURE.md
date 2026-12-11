@@ -181,6 +181,34 @@ type ExecutionEvent =
 
 Refine this model when implementing. Keep event payloads typed and explicit. Do not use arbitrary untyped JSON as the internal domain model.
 
+### Implemented Phase 3 contract
+
+The conceptual event sketch above is implemented in
+`src/features/execution/domain/execution.ts` as `CLASS_PREPARED`,
+`OBJECT_ALLOCATED`, `METHOD_ENTERED`, `METHOD_RETURNED`, `LOCAL_ASSIGNED`,
+`FIELD_ASSIGNED`, `STATIC_ASSIGNED`, and `OUTPUT_WRITTEN`. Events include explicit
+typed bindings/values, source coordinates, and explanations. No separate
+statement-completed event is needed: each recorded mutation carries its own
+location and description. Step 0 contains empty memory and no event.
+
+`ExecutionAdapter.simulate(source)` returns a complete, blocked, or incomplete
+recording with typed steps and diagnostics. A pure memory reducer creates
+immutable snapshots, so backward navigation selects prior state without rerunning
+or undoing source statements. The application controller owns the recorded source
+revision, selected step, playback, speed, and cancellation of superseded runs.
+
+The Java adapter lowers validated CST declarations/statements into a limited
+typed program model, then records bounded execution events. Parser policy,
+method/statement/expression readers, runtime value checks, binding resolution,
+and event recording have separate modules. Shared CST helpers live in
+`src/lib/java/`; source analysis and execution remain independent features.
+
+Presentation receives recording state through `useExecution`. Runtime tables
+display the selected snapshot; live Class Data continues to describe current
+source independently. All Java processing happens in the browser. No backend or
+instrumentation was introduced. See [SIMULATION.md](SIMULATION.md) for the exact
+language subset and model boundaries.
+
 ## Future JVM backend
 
 A future backend may use JDI or Java agent instrumentation. It should translate observations into the same event contract where possible.

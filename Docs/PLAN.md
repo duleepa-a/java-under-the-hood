@@ -81,7 +81,7 @@ Implement a deliberately limited source-analysis layer. For the initial frontend
 - Diagnostics identify syntax errors and unsupported constructs with source coordinates where available. Inputs are limited to 50,000 UTF-16 code units; no compiler/type resolution or behavioral body analysis is claimed.
 - An explicit plain-text mode preserves source and supports touch editing; Monaco remains the highlighted desktop editor.
 - Lint, strict type-check, 40 unit/component tests, production build, formatting, and four production browser checks passed. Desktop and mobile screenshots were reviewed.
-- Phase 3 and subsequent phases remain unstarted. Execution controls stay disabled.
+- At the end of Phase 2, execution controls remained disabled; see the Phase 3 completion notes below.
 
 **Acceptance criteria**
 - Editing a class name, field, `static` modifier, or method signature updates the overview.
@@ -92,17 +92,26 @@ Implement a deliberately limited source-analysis layer. For the initial frontend
 
 Support only the subset described in `MVP_SCOPE.md`.
 
-- [ ] Define a typed event model.
-- [ ] Define a deterministic simulator interface.
-- [ ] Parse/interpret supported statements in order.
-- [ ] Create heap objects for supported `new` expressions.
-- [ ] Track local variables and object references in stack frames.
-- [ ] Track instance field assignments.
-- [ ] Track static field assignments.
-- [ ] Track method entry and return for supported methods.
-- [ ] Generate immutable execution snapshots or events.
-- [ ] Display unsupported statements as explicit simulation limitations.
-- [ ] Add tests for each supported statement and state transition.
+- [x] Define a typed event model.
+- [x] Define a deterministic simulator interface.
+- [x] Parse/interpret supported statements in order.
+- [x] Create heap objects for supported `new` expressions.
+- [x] Track local variables and object references in stack frames.
+- [x] Track instance field assignments.
+- [x] Track static field assignments.
+- [x] Track method entry and return for supported methods.
+- [x] Generate immutable execution snapshots or events.
+- [x] Display unsupported statements as explicit simulation limitations.
+- [x] Add tests for each supported statement and state transition.
+
+**Phase 3 implementation notes**
+- The browser-only adapter validates a deliberately narrow CST-based Java subset and records typed events into immutable memory snapshots. See [SIMULATION.md](SIMULATION.md) for exact supported syntax, defaults, and limits.
+- Run records the current source; Step Back/Forward, a keyboard-accessible slider, Play/Pause, and playback speed browse the recording. Reset clears the recording while preserving source.
+- Simple runtime tables show the selected heap, stack, and static state, separate from live source declarations. Before Run, labelled demonstration fixtures remain available.
+- Source edits pause playback and mark the recording stale. Unsupported syntax blocks a run; failed checks and resource limits expose only an explicitly incomplete prefix with diagnostics. Output belongs to the selected step.
+- The starter, void method calls, constructor parameters, static/instance updates, aliases, null, reference reassignment, and basic println are covered. No backend, Java process, compiler, or instrumentation was introduced.
+- Lint, strict type-check, 87 unit/component tests, production build, and eight desktop/mobile production browser checks passed. Runtime screenshots were visually reviewed.
+- Phase 4 and subsequent phases remain unstarted. Reference edges, current-line/affected-item highlights, transitions, and richer runtime inspection are still planned.
 
 **Acceptance criteria**
 - Running the starter example produces repeatable steps.

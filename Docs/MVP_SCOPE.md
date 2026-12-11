@@ -21,6 +21,19 @@ The exact subset may be narrowed further during implementation, but should aim t
 - Basic `System.out.println(...)` for supported values.
 - `null` assignment and reference reassignment, if implemented safely.
 
+## Implemented Phase 3 subset
+
+The current simulator deliberately narrows the goals above. It supports one
+ordinary class, int/boolean/String/same-class reference values, literal field
+initializers, initialized locals, direct assignments, a single constructor,
+uniquely named void methods, and basic println. Arrays (except opaque main args),
+arithmetic/concatenation, non-void calls, overloads, inheritance, and control flow
+are blocked. Strings are shown inline without modeling String object identity.
+
+See [SIMULATION.md](SIMULATION.md) for exact grammar restrictions, defaults,
+source/runtime boundaries, diagnostic behavior, and recording limits. The live
+source overview accepts broader declarations than the simulator.
+
 ## Out of scope initially
 
 - Full Java language compatibility.

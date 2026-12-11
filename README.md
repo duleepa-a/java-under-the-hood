@@ -6,16 +6,25 @@ JVM Lens is an educational web application for exploring Java's runtime behavior
 
 > Accuracy principle: JVM Lens visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
 
-## Current milestone: Phase 2
+## Current milestone: Phase 3
 
-The frontend foundation is implemented. The editor is editable and memory tabs,
-sample inspection, sample visibility, output collapse, and preview reset work.
-Class Data now shows a live source overview after a 350 ms typing pause: class
-names, static/instance fields, constructor and method signatures, and initializer
-source. Diagnostics report invalid syntax and analysis limitations. Heap and
-Stack remain fixed, explicitly labelled samples independent of editor content.
-Java is not compiled or executed. Run, stepping, playback, and speed controls
-remain disabled. See [the parser strategy and exact limits](Docs/SOURCE_ANALYSIS.md).
+Run now records a deterministic educational simulation of a deliberately narrow
+Java subset in your browser. Step Forward/Back, Play/Pause, playback speed, and a
+keyboard-accessible timeline browse immutable recorded states. Heap and Stack
+show objects and frames from the selected state; Class Data separates recorded
+static values from live source declarations. Output follows the selected step.
+
+The starter creates two Student objects, assigns their names through constructor
+frames, stores local references, and updates the shared university field. The
+simulator also supports initialized int/boolean/String/reference locals, direct
+assignments, aliasing/null, same-class void calls, and basic println.
+
+Unsupported programs are blocked with diagnostics. Failed recordings are marked
+incomplete. Editing source pauses playback and labels the recording stale until
+Run refreshes it. Before Run, Heap and Stack remain labelled sample fixtures.
+No Java process, backend, or JVM instrumentation is involved. See the
+[exact simulation subset and limits](Docs/SIMULATION.md) and the independent
+[live source-analysis strategy](Docs/SOURCE_ANALYSIS.md).
 
 ## Run locally
 
@@ -49,7 +58,8 @@ npm run format:check
 ```
 
 Browser checks cover the real Monaco editor, live declaration updates,
-diagnostics, and sample exploration at desktop and mobile sizes. Build first,
+simulation, reversible stepping, playback, output, diagnostics, and sample
+exploration at desktop and mobile sizes. Build first,
 then run:
 
 ```sh
@@ -75,25 +85,28 @@ src/app/                         App Router entry points and design tokens/style
 src/components/layout/           Header and workspace composition
 src/components/editor/           Monaco integration and editor chrome
 src/components/memory/           Tabs, sample presentation, and inspector
-src/components/execution/        Planned execution controls and diagnostics
+src/components/execution/        Timeline, run status, runtime tables, and output
 src/components/source-analysis/ Live declarations and source diagnostics
 src/features/source-analysis/   Domain contract, debounced hook, Java CST adapter
+src/features/execution/         Typed events/reducer, timeline hook, bounded simulator
 src/features/workspace/application/  Small coordinating state hook
 src/features/memory/domain/      Typed preview presentation models
 src/features/memory/application/ Explicit static sample fixtures
 src/lib/constants/               Starter source
+src/lib/java/                    Shared CST helpers
 e2e/                             Real-browser workspace checks
 scripts/                         Local Monaco asset preparation
 Docs/                            Product and engineering specifications
 ```
 
 The page entry point stays small. Components do not analyze Java or infer runtime
-facts. The Java parser lives behind the source-analyzer interface, independently
-of sample memory. No simulator, event reducer, backend, or JVM instrumentation
-has been introduced.
+facts. Source analysis and simulation use separate adapter interfaces. Typed
+execution events produce immutable snapshots through a pure reducer. Parsing,
+subset validation, statement/expression lowering, binding access, and recording
+have focused modules. No backend or JVM instrumentation has been introduced.
 
-Reset preview restores the Heap tab, sample visibility, and empty selection while
-preserving edited source. Restore example explicitly replaces the editor content
+Reset clears the recording and restores the Heap tab, sample visibility, and
+empty selection while preserving edited source. Restore example explicitly replaces the editor content
 with the starter program. Source is held in memory and is lost on page reload.
 
 ## Dependency choices
@@ -114,12 +127,11 @@ The Java parser currently pins older Lodash releases. Compatible overrides for
 `lodash` and `lodash-es` select patched 4.18.x releases. Revisit these overrides
 when the parser updates its dependency pins.
 
-## Next: Phase 3
+## Next: Phase 4
 
-Define typed execution events and a deterministic simulator for a documented Java
-subset. Generate immutable snapshots and connect Run, stepping, playback, and
-reset. Keep source declarations separate from the values of a recorded run, and
-report unsupported statements explicitly. This implementation stops at Phase 2.
+Add reference edges, current-statement and affected-item highlighting, restrained
+transitions, and richer runtime selection/inspection. The simulator and simple
+runtime tables are reviewable now; this implementation stops at Phase 3.
 
 ## Product goals
 
@@ -140,6 +152,7 @@ report unsupported statements explicitly. This implementation stops at Phase 2.
 - [CODE_STYLE.md](./Docs/CODE_STYLE.md) — code quality and folder conventions.
 - [TESTING.md](./Docs/TESTING.md) — test strategy.
 - [SOURCE_ANALYSIS.md](./Docs/SOURCE_ANALYSIS.md) — implemented parser strategy and limits.
+- [SIMULATION.md](./Docs/SIMULATION.md) — implemented execution subset, model, and bounds.
 - [CODEX_PROMPT.md](./Docs/CODEX_PROMPT.md) — initial prompt to give Codex.
 
 ## Suggested first implementation

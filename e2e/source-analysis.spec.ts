@@ -68,7 +68,7 @@ test("Class Data follows source edits and reports limitations without Run", asyn
     await page.getByRole("button", { name: "Use Monaco editor" }).click();
     await expect(page.locator(".monaco-editor")).toBeVisible();
   }
-  await expect(page.getByRole("button", { name: /Run/ })).toBeDisabled();
+  await expect(page.getByRole("button", { name: /Run/ })).toBeEnabled();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

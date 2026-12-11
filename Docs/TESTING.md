@@ -4,7 +4,7 @@
 
 Tests should protect the educational correctness of the memory model, not merely check that components render.
 
-## Current Phase 0–2 coverage
+## Current Phase 0–3 coverage
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
 `npm run format:check` from the repository root. The original workspace tests
@@ -37,8 +37,29 @@ because Monaco does not officially support mobile browsers. The mobile test
 also verifies switching back to Monaco without losing the source. The suite
 starts its own production server on port 3100 and cannot reuse a dev server.
 
-Simulator, timeline, and JVM-backed happy-path tests below remain future work.
-No execution claims are made by the declaration or sample exploration tests.
+Phase 3 adds deterministic simulator tests for the starter, constructor and
+method frames, field defaults/initializers, static/instance assignment, aliases,
+null and reference reassignment, parameter shadowing, field reads, output per
+snapshot, int boundaries, unsupported syntax, invalid programs, semantic/null
+failure, and source/step/object/frame/output limits. Earlier snapshots are checked
+after later mutations to protect reversible navigation.
+
+Timeline/hook tests cover bounded seeking, playback, speed, stop-at-end behavior,
+source mismatch, reset, ignored late run results, and adapter failure. Component
+tests run the actual simulator through the workspace, confirming heap/stack
+state, separate source and static values, output, stale-source behavior, rerun,
+reset preserving source, blocked programs, and incomplete runs.
+
+There are 87 passing unit/component tests. Eight production browser checks run
+the existing workspace/source checks plus two simulation scenarios on desktop
+and mobile. They exercise stepping, reverse static updates, local references,
+keyboard timeline seeking, Play/Pause/speed, aliasing, output, source edits,
+blocked loops, null-access diagnostics, and reset. Browser tests use one worker
+to keep memory use bounded and capture runtime screenshots for visual review.
+
+JVM-backed execution/integration tests remain future work. These tests establish
+the documented educational subset, not arbitrary Java execution or compiler
+compatibility.
 
 ## Unit tests — domain
 

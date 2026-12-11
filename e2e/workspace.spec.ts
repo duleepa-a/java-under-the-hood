@@ -9,7 +9,7 @@ test("editor and sample exploration work without claiming execution", async ({
   await expect(
     page.getByRole("heading", { name: "Java, made visible." }),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: /Run/ })).toBeDisabled();
+  await expect(page.getByRole("button", { name: /Run/ })).toBeEnabled();
   await expect(page.locator(".monaco-editor")).toBeVisible();
   await expect(page.locator(".view-lines")).toContainText("class Student");
   await expect(
@@ -32,7 +32,7 @@ test("editor and sample exploration work without claiming execution", async ({
   await page.getByRole("tab", { name: "Heap", exact: true }).click();
   await page.getByRole("button", { name: "Hide samples" }).click();
   await expect(page.getByText("No memory state to display")).toBeVisible();
-  await page.getByRole("button", { name: "Reset preview" }).click();
+  await page.getByRole("button", { name: "Reset" }).click();
   await expect(
     page.getByRole("tab", { name: "Heap", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
