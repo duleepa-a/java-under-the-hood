@@ -1,0 +1,170 @@
+# JVM Lens — Implementation Plan
+
+## Product vision
+
+A single-page learning environment where a user writes Java code on the left and explores a visual, step-by-step model of the program's runtime state on the right.
+
+The initial release focuses on a small, well-defined subset of Java. It is better to support a narrow subset accurately than to claim broad Java support and produce misleading memory diagrams.
+
+## Guiding principles
+
+1. **Correctness before breadth.** Every supported construct must have predictable, tested behavior.
+2. **Simulation transparency.** Clearly distinguish simulated execution from actual JVM execution.
+3. **Live source overview.** Source edits update class and field information without requiring Run.
+4. **Execution timeline.** Run creates a sequence of states; Step controls move through those states.
+5. **Separation of concerns.** UI components do not parse Java or mutate runtime state directly.
+6. **Readable code.** Prefer explicit types, domain names, and small modules.
+
+---
+
+## Phase 0 — Repository inspection and foundation
+
+- [ ] Inspect existing repository and preserve useful code.
+- [ ] Confirm Node.js/package manager versions and current framework.
+- [ ] Scaffold or normalize a Next.js App Router + TypeScript project if needed.
+- [ ] Enable TypeScript strict mode and linting.
+- [ ] Add a clear folder structure.
+- [ ] Add this documentation set to the repository.
+- [ ] Add a basic application shell and responsive layout.
+- [ ] Confirm lint, type-check, tests, and build commands work.
+
+**Acceptance criteria**
+- The project starts locally using documented commands.
+- No unnecessary backend, database, authentication, or container orchestration is introduced.
+- Main page has a polished shell with editor and visualization placeholders.
+
+## Phase 1 — Frontend experience and visual design
+
+- [ ] Create JVM Lens header and workspace layout.
+- [ ] Integrate Monaco Editor with Java syntax highlighting.
+- [ ] Add a starter Java example.
+- [ ] Create right-side tabs or sections for Heap, Stack, and Class Data.
+- [ ] Add execution toolbar: Run, Step Back, Step Forward, Reset, and playback control.
+- [ ] Add a selected-item details panel.
+- [ ] Add a console/output panel.
+- [ ] Add responsive behavior for narrower screens.
+- [ ] Add empty, selected, and disabled states.
+- [ ] Ensure buttons and controls have real behavior or are visibly disabled.
+
+**Acceptance criteria**
+- Editor and memory workspace are usable together on desktop.
+- The layout remains usable on tablet/mobile, using stacked or tabbed panels.
+- The interface is keyboard accessible and has visible focus indicators.
+- Visual styling is consistent and does not overwhelm the code or memory information.
+
+## Phase 2 — Live source analysis
+
+Implement a deliberately limited source-analysis layer. For the initial frontend-only milestone, use a documented parser strategy. Do not rely on brittle regular expressions as if they were a complete Java parser.
+
+- [ ] Define typed source-analysis result models.
+- [ ] Identify class declarations.
+- [ ] Identify fields and distinguish `static` from instance fields.
+- [ ] Identify method and constructor signatures.
+- [ ] Identify field initializers that the MVP can safely interpret.
+- [ ] Update class-level overview as the editor content changes.
+- [ ] Show unsupported syntax and parse/analysis warnings.
+- [ ] Debounce analysis to avoid excessive work while typing.
+
+**Acceptance criteria**
+- Editing a class name, field, `static` modifier, or method signature updates the overview.
+- Unsupported constructs are reported honestly.
+- Source analysis is isolated behind an interface so a real Java parser can replace or extend it.
+
+## Phase 3 — Educational execution simulator
+
+Support only the subset described in `MVP_SCOPE.md`.
+
+- [ ] Define a typed event model.
+- [ ] Define a deterministic simulator interface.
+- [ ] Parse/interpret supported statements in order.
+- [ ] Create heap objects for supported `new` expressions.
+- [ ] Track local variables and object references in stack frames.
+- [ ] Track instance field assignments.
+- [ ] Track static field assignments.
+- [ ] Track method entry and return for supported methods.
+- [ ] Generate immutable execution snapshots or events.
+- [ ] Display unsupported statements as explicit simulation limitations.
+- [ ] Add tests for each supported statement and state transition.
+
+**Acceptance criteria**
+- Running the starter example produces repeatable steps.
+- Step forward/backward changes the displayed state correctly.
+- Reset returns to the initial state.
+- Object identities remain stable across snapshots.
+- Static state changes are reflected in the class data panel.
+- The UI clearly says “Simulation” rather than “Actual JVM memory”.
+
+## Phase 4 — Visual memory model
+
+- [ ] Render heap objects as cards/nodes with object IDs and instance fields.
+- [ ] Render references from stack locals to heap objects.
+- [ ] Render static fields in a class-level state panel.
+- [ ] Render active stack frames in call-stack order.
+- [ ] Highlight the current statement and affected memory item.
+- [ ] Animate object creation and field updates with restrained motion.
+- [ ] Support selecting an object/reference/field to inspect details.
+- [ ] Show a short educational explanation for each event.
+- [ ] Add a legend explaining colors, references, and logical areas.
+
+**Acceptance criteria**
+- The selected execution step and highlighted source line agree.
+- Reference arrows point to the correct object IDs.
+- The same object is not duplicated visually between steps.
+- The UI never suggests that a local reference variable is the object itself.
+
+## Phase 5 — Quality and usability
+
+- [ ] Add unit tests for parser/analysis and simulator.
+- [ ] Add component tests for execution controls and memory panels.
+- [ ] Add an end-to-end happy path for the starter example.
+- [ ] Check keyboard navigation and contrast.
+- [ ] Add helpful errors for invalid or unsupported input.
+- [ ] Add sample programs for static fields, constructors, method calls, arrays, and aliasing.
+- [ ] Document exact supported syntax and known limitations.
+- [ ] Check performance with a moderately sized example.
+
+**Acceptance criteria**
+- Core behavior is covered by automated tests.
+- No console errors in the main workflow.
+- Build and lint pass.
+- Limitations are visible to users and documented.
+
+## Phase 6 — Real JVM execution (future, separate milestone)
+
+Do not begin this phase until the simulator and UI contracts are stable.
+
+- [ ] Decide between Java Debug Interface (JDI), Java agent instrumentation, or another suitable tracing approach.
+- [ ] Create a separate Java execution service.
+- [ ] Compile and execute only in an isolated sandbox.
+- [ ] Enforce CPU, memory, wall-clock, process, filesystem, and network limits.
+- [ ] Design a protocol that converts observed runtime events into the existing domain event model.
+- [ ] Handle debug information limitations for local variables.
+- [ ] Distinguish observable runtime events from inferred/derived state.
+- [ ] Add integration tests with known Java programs.
+- [ ] Keep the educational logical model independent of JVM implementation-specific physical layout.
+
+**Acceptance criteria**
+- The product clearly indicates whether a run is simulated or JVM-backed.
+- Arbitrary code cannot access the host application environment.
+- The same frontend state engine can consume simulator or JVM adapter events.
+
+## Phase 7 — Advanced learning modules (future)
+
+- [ ] String interning and string pool examples.
+- [ ] Garbage collection and object reachability.
+- [ ] Aliasing and shared references.
+- [ ] `null` references.
+- [ ] Arrays and multidimensional arrays.
+- [ ] Inheritance and polymorphism.
+- [ ] Static versus instance methods.
+- [ ] Multiple threads and per-thread stacks.
+- [ ] Class loading and initialization.
+- [ ] Heap generations and collector-specific concepts, with implementation labels.
+
+---
+
+## Recommended first Codex task
+
+Complete Phase 0 and Phase 1 only. Create a polished, responsive frontend shell with Monaco Editor, a starter Java example, memory panel placeholders, and working UI state for selecting the Heap/Stack/Class Data tabs. Do not implement a fake general-purpose Java interpreter or claim actual JVM execution.
+
+After Phase 1 is reviewed, proceed to Phase 2.
