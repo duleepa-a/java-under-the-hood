@@ -4,10 +4,10 @@
 
 Tests should protect the educational correctness of the memory model, not merely check that components render.
 
-## Current Phase 0/1 coverage
+## Current Phase 0–2 coverage
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
-`npm run format:check` from the repository root. The six unit/component tests
+`npm run format:check` from the repository root. The original workspace tests
 cover preview reset preserving source, selection clearing, sample visibility,
 empty editor diagnostics, keyboard tab navigation, inspector selection, output
 collapse, and disabled execution controls. Monaco is mocked only for these
@@ -21,9 +21,24 @@ horizontal overflow at desktop and mobile widths. Screenshots are saved under
 `test-results/` for visual inspection. An installed Chrome may be selected via
 `PLAYWRIGHT_CHANNEL=chrome`; see the PowerShell example in the README.
 
-Parser, simulator, timeline, and JVM-backed happy-path tests below are future
-work, aligned with their implementation phases. They are not implemented by the
-frontend sample exploration tests.
+Phase 2 adds domain tests for declaration extraction, static versus instance
+scope, overloaded methods, constructor signatures, literal classification,
+unsupported expressions and syntax, nested/local/anonymous scope isolation,
+parse failure, empty input, and size limits. Hook tests cover debounce,
+superseded asynchronous results, unmount cancellation, and load failure.
+Component tests cover live Class Data updates, initializer/runtime separation,
+partial results, invalid source clearing the overview, and unchanged heap samples.
+
+Each desktop/mobile Playwright project also checks changing a class name, field
+initializer, static modifier, and method signature without Run, then verifies
+parse errors, unsupported initializer warnings, and recovery via Restore example.
+Desktop editing uses Monaco; mobile editing uses the explicit plain-text mode
+because Monaco does not officially support mobile browsers. The mobile test
+also verifies switching back to Monaco without losing the source. The suite
+starts its own production server on port 3100 and cannot reuse a dev server.
+
+Simulator, timeline, and JVM-backed happy-path tests below remain future work.
+No execution claims are made by the declaration or sample exploration tests.
 
 ## Unit tests — domain
 

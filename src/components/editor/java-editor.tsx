@@ -2,6 +2,7 @@
 
 import Editor, { loader } from "@monaco-editor/react";
 import { useState } from "react";
+import { PlainTextEditor } from "./plain-text-editor";
 
 // Serve the installed Monaco assets locally, including its worker, without a CDN dependency.
 loader.config({ paths: { vs: "/monaco/vs" } });
@@ -13,17 +14,7 @@ export function JavaEditor({ source, onChange }: JavaEditorProps) {
     "loading" | "ready" | "fallback"
   >("loading");
   if (editorStatus === "fallback") {
-    return (
-      <div className="editor-fallback">
-        <p>Plain-text editor · syntax highlighting unavailable</p>
-        <textarea
-          aria-label="Java source code"
-          spellCheck={false}
-          value={source}
-          onChange={(event) => onChange(event.target.value)}
-        />
-      </div>
-    );
+    return <PlainTextEditor source={source} onChange={onChange} />;
   }
 
   return (
@@ -68,6 +59,8 @@ export function JavaEditor({ source, onChange }: JavaEditorProps) {
         onMount={() => setEditorStatus("ready")}
         options={{
           ariaLabel: "Java source code",
+          // Use the established textarea input path; touch devices can use plain-text mode.
+          editContext: false,
           automaticLayout: true,
           minimap: { enabled: false },
           fontSize: 13,

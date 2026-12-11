@@ -13,6 +13,9 @@ const UNSUPPORTED_RULES: Readonly<Record<string, string>> = {
   typeArguments: "Generic type arguments are not resolved",
   classExtends: "Inheritance is not resolved",
   classImplements: "Implemented interfaces are not resolved",
+  classPermits: "Sealed class permits clauses are not resolved",
+  throws:
+    "Declared exceptions are not resolved or included in the signature summary",
   lambdaExpression: "Lambda expressions are not analyzed",
   basicForStatement: "Loop bodies are not analyzed",
   enhancedForStatement: "Loop bodies are not analyzed",

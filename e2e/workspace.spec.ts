@@ -29,6 +29,7 @@ test("editor and sample exploration work without claiming execution", async ({
   await expect(
     page.getByRole("tabpanel").getByText("university", { exact: true }),
   ).toBeVisible();
+  await page.getByRole("tab", { name: "Heap", exact: true }).click();
   await page.getByRole("button", { name: "Hide samples" }).click();
   await expect(page.getByText("No memory state to display")).toBeVisible();
   await page.getByRole("button", { name: "Reset preview" }).click();
@@ -38,9 +39,7 @@ test("editor and sample exploration work without claiming execution", async ({
 
   // Monaco's accessible editor is exercised here rather than mocked as in component tests.
   const editor = page.getByRole("textbox", { name: "Java source code" });
-  await page.locator(".view-lines .view-line").first().click();
-  await editor.press("ControlOrMeta+A");
-  await editor.pressSequentially("class Changed {}");
+  await editor.fill("class Changed {}");
   await expect(page.getByText(/Source edited/)).toBeVisible();
   await page.getByRole("button", { name: "Restore example" }).click();
   await expect(page.getByText(/Illustrative samples only/)).toBeVisible();

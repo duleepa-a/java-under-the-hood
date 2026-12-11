@@ -1,4 +1,6 @@
 import dynamic from "next/dynamic";
+import { useState } from "react";
+import { PlainTextEditor } from "./plain-text-editor";
 import { Code2, FileCode2, RotateCcw } from "lucide-react";
 import { STARTER_SOURCE } from "@/lib/constants/starter-source";
 
@@ -21,6 +23,7 @@ type EditorPanelProps = {
 };
 
 export function EditorPanel({ source, onChange, isEdited }: EditorPanelProps) {
+  const [plainText, setPlainText] = useState(false);
   return (
     <section className="editor-panel" aria-labelledby="editor-heading">
       <div className="panel-heading">
@@ -28,7 +31,14 @@ export function EditorPanel({ source, onChange, isEdited }: EditorPanelProps) {
           <Code2 size={16} />
           Source editor
         </h2>
-        <span className="eyebrow">JAVA</span>
+        <button
+          className="subtle-button"
+          aria-pressed={plainText}
+          onClick={() => setPlainText((enabled) => !enabled)}
+          title="Plain text is recommended for touch devices"
+        >
+          {plainText ? "Use Monaco editor" : "Use plain-text editor"}
+        </button>
       </div>
       <div className="file-bar">
         <span className="file-tab">
@@ -46,7 +56,11 @@ export function EditorPanel({ source, onChange, isEdited }: EditorPanelProps) {
           Restore example
         </button>
       </div>
-      <JavaEditor source={source} onChange={onChange} />
+      {plainText ? (
+        <PlainTextEditor source={source} onChange={onChange} />
+      ) : (
+        <JavaEditor source={source} onChange={onChange} />
+      )}
       <div className="editor-status">
         <span>
           {source.trim()

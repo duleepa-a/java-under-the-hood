@@ -121,6 +121,14 @@ describe("Java declaration analysis", () => {
     );
   });
 
+  it("does not collect fields from an anonymous class inside a field initializer", async () => {
+    const result = await analyze(
+      "class A { Object own = new Object() { int hidden; }; }",
+    );
+    expect(result.classes[0].fields.map((item) => item.name)).toEqual(["own"]);
+    expect(result.classes[0].fields[0].initializer.kind).toBe("unsupported");
+  });
+
   it("warns about unsupported constructs while preserving useful declarations", async () => {
     const result = await analyze(`import java.util.List;
 class Example<T> extends Parent { List<String> names; int[] a; int b[]; void work() { for(int i=0;i<2;i++) {} Runnable r = () -> {}; } }`);

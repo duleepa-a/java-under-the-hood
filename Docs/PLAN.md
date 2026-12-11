@@ -53,7 +53,7 @@ The initial release focuses on a small, well-defined subset of Java. It is bette
 - Reset preview restores sample visibility, Heap selection, and inspector state without discarding source; Restore example resets source separately.
 - Monaco assets and workers are served locally from the installed package. A plain-text fallback is available during load failure.
 - Unit/component tests cover state and keyboard interactions. Production browser checks cover Monaco highlighting/editing and sample exploration at desktop and mobile sizes; screenshots were visually reviewed.
-- Phase 2 and all subsequent phases remain unstarted.
+- At the end of Phase 1, source analysis and all subsequent phases remained unstarted; see the Phase 2 completion notes below.
 
 **Acceptance criteria**
 - Editor and memory workspace are usable together on desktop.
@@ -65,14 +65,23 @@ The initial release focuses on a small, well-defined subset of Java. It is bette
 
 Implement a deliberately limited source-analysis layer. For the initial frontend-only milestone, use a documented parser strategy. Do not rely on brittle regular expressions as if they were a complete Java parser.
 
-- [ ] Define typed source-analysis result models.
-- [ ] Identify class declarations.
-- [ ] Identify fields and distinguish `static` from instance fields.
-- [ ] Identify method and constructor signatures.
-- [ ] Identify field initializers that the MVP can safely interpret.
-- [ ] Update class-level overview as the editor content changes.
-- [ ] Show unsupported syntax and parse/analysis warnings.
-- [ ] Debounce analysis to avoid excessive work while typing.
+- [x] Define typed source-analysis result models.
+- [x] Identify class declarations.
+- [x] Identify fields and distinguish `static` from instance fields.
+- [x] Identify method and constructor signatures.
+- [x] Identify field initializers that the MVP can safely interpret.
+- [x] Update class-level overview as the editor content changes.
+- [x] Show unsupported syntax and parse/analysis warnings.
+- [x] Debounce analysis to avoid excessive work while typing.
+
+**Phase 2 implementation notes**
+- A lazy-loaded `java-parser` CST adapter implements a parser-independent typed source-analyzer interface. See [SOURCE_ANALYSIS.md](SOURCE_ANALYSIS.md) for the strategy and exact limitations.
+- Class Data now shows live source declarations and initializer text; Heap and Stack remain explicitly labelled fixed samples. Initializers are never presented as runtime values or evaluated as expressions.
+- Analysis waits 350 ms after edits, cancels queued work, ignores superseded responses, and hides stale declarations. Empty, loading, invalid, unavailable, and partial states are explicit.
+- Diagnostics identify syntax errors and unsupported constructs with source coordinates where available. Inputs are limited to 50,000 UTF-16 code units; no compiler/type resolution or behavioral body analysis is claimed.
+- An explicit plain-text mode preserves source and supports touch editing; Monaco remains the highlighted desktop editor.
+- Lint, strict type-check, 40 unit/component tests, production build, formatting, and four production browser checks passed. Desktop and mobile screenshots were reviewed.
+- Phase 3 and subsequent phases remain unstarted. Execution controls stay disabled.
 
 **Acceptance criteria**
 - Editing a class name, field, `static` modifier, or method signature updates the overview.

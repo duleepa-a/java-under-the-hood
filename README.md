@@ -6,13 +6,16 @@ JVM Lens is an educational web application for exploring Java's runtime behavior
 
 > Accuracy principle: JVM Lens visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
 
-## Current milestone: Phase 0 and Phase 1
+## Current milestone: Phase 2
 
 The frontend foundation is implemented. The editor is editable and memory tabs,
 sample inspection, sample visibility, output collapse, and preview reset work.
-Memory data is a fixed, explicitly labelled illustration, independent of editor
-content. Java source is not analyzed, compiled, or executed yet. Run, stepping,
-playback, and speed controls are disabled and labelled as planned.
+Class Data now shows a live source overview after a 350 ms typing pause: class
+names, static/instance fields, constructor and method signatures, and initializer
+source. Diagnostics report invalid syntax and analysis limitations. Heap and
+Stack remain fixed, explicitly labelled samples independent of editor content.
+Java is not compiled or executed. Run, stepping, playback, and speed controls
+remain disabled. See [the parser strategy and exact limits](Docs/SOURCE_ANALYSIS.md).
 
 ## Run locally
 
@@ -31,6 +34,9 @@ Monaco's installed browser assets are copied into `public/monaco` by `postinstal
 and served locally, including workers. This directory is generated and ignored by
 Git. If install scripts were disabled, run `node scripts/copy-monaco.mjs` manually.
 The editor offers a plain-text fallback while Monaco is loading or unavailable.
+The **Use plain-text editor** toggle is also available at any time, with source
+preserved between modes. Use plain text for touch editing; Monaco does not
+officially support mobile browsers.
 
 ## Checks
 
@@ -42,8 +48,9 @@ npm run build
 npm run format:check
 ```
 
-Browser checks cover the real Monaco editor and sample exploration at desktop and
-mobile sizes. Build first, then run:
+Browser checks cover the real Monaco editor, live declaration updates,
+diagnostics, and sample exploration at desktop and mobile sizes. Build first,
+then run:
 
 ```sh
 npx playwright install chromium
@@ -57,7 +64,8 @@ $env:PLAYWRIGHT_CHANNEL = "chrome"
 npm run test:browser
 ```
 
-Playwright starts a local production server automatically. Screenshots and failure
+Playwright starts a dedicated local production server on port 3100 automatically,
+without reusing a development server on port 3000. Screenshots and failure
 traces are written to the ignored `test-results/` directory.
 
 ## Project structure
@@ -68,6 +76,8 @@ src/components/layout/           Header and workspace composition
 src/components/editor/           Monaco integration and editor chrome
 src/components/memory/           Tabs, sample presentation, and inspector
 src/components/execution/        Planned execution controls and diagnostics
+src/components/source-analysis/ Live declarations and source diagnostics
+src/features/source-analysis/   Domain contract, debounced hook, Java CST adapter
 src/features/workspace/application/  Small coordinating state hook
 src/features/memory/domain/      Typed preview presentation models
 src/features/memory/application/ Explicit static sample fixtures
@@ -78,8 +88,9 @@ Docs/                            Product and engineering specifications
 ```
 
 The page entry point stays small. Components do not analyze Java or infer runtime
-facts. No parser, simulator, event reducer, backend, or JVM instrumentation has been
-introduced. Feature folders will grow only as those responsibilities are needed.
+facts. The Java parser lives behind the source-analyzer interface, independently
+of sample memory. No simulator, event reducer, backend, or JVM instrumentation
+has been introduced.
 
 Reset preview restores the Heap tab, sample visibility, and empty selection while
 preserving edited source. Restore example explicitly replaces the editor content
@@ -99,13 +110,16 @@ not every embedded library. Track the upstream bundle update before introducing
 untrusted HTML or Markdown rendering; this frontend renders sample text through
 React and source through Monaco.
 
-## Next: Phase 2
+The Java parser currently pins older Lodash releases. Compatible overrides for
+`lodash` and `lodash-es` select patched 4.18.x releases. Revisit these overrides
+when the parser updates its dependency pins.
 
-Define framework-independent source-analysis models and a replaceable analyzer
-interface. Choose and document a parser strategy for the deliberately limited
-subset, then add debounced class, field, constructor, and method summaries with
-explicit unsupported-syntax diagnostics. Live declarations must remain separate
-from execution state. The simulator and execution timeline belong to Phase 3.
+## Next: Phase 3
+
+Define typed execution events and a deterministic simulator for a documented Java
+subset. Generate immutable snapshots and connect Run, stepping, playback, and
+reset. Keep source declarations separate from the values of a recorded run, and
+report unsupported statements explicitly. This implementation stops at Phase 2.
 
 ## Product goals
 
@@ -125,6 +139,7 @@ from execution state. The simulator and execution timeline belong to Phase 3.
 - [MEMORY_MODEL.md](./Docs/MEMORY_MODEL.md) — terminology and visualization semantics.
 - [CODE_STYLE.md](./Docs/CODE_STYLE.md) — code quality and folder conventions.
 - [TESTING.md](./Docs/TESTING.md) — test strategy.
+- [SOURCE_ANALYSIS.md](./Docs/SOURCE_ANALYSIS.md) — implemented parser strategy and limits.
 - [CODEX_PROMPT.md](./Docs/CODEX_PROMPT.md) — initial prompt to give Codex.
 
 ## Suggested first implementation

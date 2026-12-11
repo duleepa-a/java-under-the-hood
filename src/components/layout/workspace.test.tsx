@@ -29,7 +29,9 @@ describe("frontend workspace", () => {
     const overview = screen.getByRole("region", {
       name: "Live source overview",
     });
-    expect(await within(overview).findByText("university", {}, { timeout: 5000 })).toBeVisible();
+    expect(
+      await within(overview).findByText("university", {}, { timeout: 5000 }),
+    ).toBeVisible();
     expect(within(overview).getByText('"UCSC"')).toBeVisible();
     expect(within(overview).queryByText('"MIT"')).not.toBeInTheDocument();
     await user.clear(editor);
