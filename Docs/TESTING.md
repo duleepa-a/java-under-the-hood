@@ -4,6 +4,27 @@
 
 Tests should protect the educational correctness of the memory model, not merely check that components render.
 
+## Current Phase 0/1 coverage
+
+Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
+`npm run format:check` from the repository root. The six unit/component tests
+cover preview reset preserving source, selection clearing, sample visibility,
+empty editor diagnostics, keyboard tab navigation, inspector selection, output
+collapse, and disabled execution controls. Monaco is mocked only for these
+component tests; no simulated execution results are asserted.
+
+After building, run `npm run test:browser` (install Chromium with
+`npx playwright install chromium` first). The two Playwright projects check the
+real Monaco editor's Java highlighting, editing/restoration, memory navigation,
+selection, empty state, reset, absence of browser exceptions, and absence of
+horizontal overflow at desktop and mobile widths. Screenshots are saved under
+`test-results/` for visual inspection. An installed Chrome may be selected via
+`PLAYWRIGHT_CHANNEL=chrome`; see the PowerShell example in the README.
+
+Parser, simulator, timeline, and JVM-backed happy-path tests below are future
+work, aligned with their implementation phases. They are not implemented by the
+frontend sample exploration tests.
+
 ## Unit tests — domain
 
 Test:

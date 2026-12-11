@@ -19,14 +19,14 @@ The initial release focuses on a small, well-defined subset of Java. It is bette
 
 ## Phase 0 — Repository inspection and foundation
 
-- [ ] Inspect existing repository and preserve useful code.
-- [ ] Confirm Node.js/package manager versions and current framework.
-- [ ] Scaffold or normalize a Next.js App Router + TypeScript project if needed.
-- [ ] Enable TypeScript strict mode and linting.
-- [ ] Add a clear folder structure.
-- [ ] Add this documentation set to the repository.
-- [ ] Add a basic application shell and responsive layout.
-- [ ] Confirm lint, type-check, tests, and build commands work.
+- [x] Inspect existing repository and preserve useful code.
+- [x] Confirm Node.js/package manager versions and current framework.
+- [x] Scaffold or normalize a Next.js App Router + TypeScript project if needed.
+- [x] Enable TypeScript strict mode and linting.
+- [x] Add a clear folder structure.
+- [x] Add this documentation set to the repository.
+- [x] Add a basic application shell and responsive layout.
+- [x] Confirm lint, type-check, tests, and build commands work.
 
 **Acceptance criteria**
 - The project starts locally using documented commands.
@@ -35,16 +35,25 @@ The initial release focuses on a small, well-defined subset of Java. It is bette
 
 ## Phase 1 — Frontend experience and visual design
 
-- [ ] Create JVM Lens header and workspace layout.
-- [ ] Integrate Monaco Editor with Java syntax highlighting.
-- [ ] Add a starter Java example.
-- [ ] Create right-side tabs or sections for Heap, Stack, and Class Data.
-- [ ] Add execution toolbar: Run, Step Back, Step Forward, Reset, and playback control.
-- [ ] Add a selected-item details panel.
-- [ ] Add a console/output panel.
-- [ ] Add responsive behavior for narrower screens.
-- [ ] Add empty, selected, and disabled states.
-- [ ] Ensure buttons and controls have real behavior or are visibly disabled.
+- [x] Create JVM Lens header and workspace layout.
+- [x] Integrate Monaco Editor with Java syntax highlighting.
+- [x] Add a starter Java example.
+- [x] Create right-side tabs or sections for Heap, Stack, and Class Data.
+- [x] Add execution toolbar: Run, Step Back, Step Forward, Reset, and playback control.
+- [x] Add a selected-item details panel.
+- [x] Add a console/output panel.
+- [x] Add responsive behavior for narrower screens.
+- [x] Add empty, selected, and disabled states.
+- [x] Ensure buttons and controls have real behavior or are visibly disabled.
+
+**Phase 1 implementation notes**
+- Memory panels display explicitly labelled fixed sample fixtures, never inferred runtime state.
+- Source edits show that samples do not reflect edited code. Source analysis is not implemented.
+- Run, stepping, playback, and speed are visibly disabled pending Phase 3.
+- Reset preview restores sample visibility, Heap selection, and inspector state without discarding source; Restore example resets source separately.
+- Monaco assets and workers are served locally from the installed package. A plain-text fallback is available during load failure.
+- Unit/component tests cover state and keyboard interactions. Production browser checks cover Monaco highlighting/editing and sample exploration at desktop and mobile sizes; screenshots were visually reviewed.
+- Phase 2 and all subsequent phases remain unstarted.
 
 **Acceptance criteria**
 - Editor and memory workspace are usable together on desktop.
