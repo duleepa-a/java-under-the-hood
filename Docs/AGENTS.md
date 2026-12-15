@@ -2,7 +2,7 @@
 
 ## Mission
 
-Build JVM Lens: a polished, educational Java memory visualization web application. Prioritize correctness, maintainability, accessibility, and a clear separation between source analysis, execution events, memory-state reduction, and rendering.
+Build Java-under-hood: a polished, educational Java memory visualization web application. Prioritize correctness, maintainability, accessibility, and a clear separation between source analysis, execution events, memory-state reduction, and rendering.
 
 ## Before changing code
 

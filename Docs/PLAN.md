@@ -1,4 +1,4 @@
-# JVM Lens — Implementation Plan
+# Java-under-hood — Implementation Plan
 
 ## Product vision
 
@@ -35,7 +35,7 @@ The initial release focuses on a small, well-defined subset of Java. It is bette
 
 ## Phase 1 — Frontend experience and visual design
 
-- [x] Create JVM Lens header and workspace layout.
+- [x] Create Java-under-hood header and workspace layout.
 - [x] Integrate Monaco Editor with Java syntax highlighting.
 - [x] Add a starter Java example.
 - [x] Create right-side tabs or sections for Heap, Stack, and Class Data.

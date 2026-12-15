@@ -78,7 +78,7 @@ export function JavaEditor({
       <Editor
         height="100%"
         language="java"
-        theme="jvm-lens"
+        theme="java-under-hood"
         value={source}
         onChange={(value) => onChange(value ?? "")}
         loading={
@@ -94,7 +94,7 @@ export function JavaEditor({
           </div>
         }
         beforeMount={(monaco) =>
-          monaco.editor.defineTheme("jvm-lens", {
+          monaco.editor.defineTheme("java-under-hood", {
             base: "vs-dark",
             inherit: true,
             rules: [

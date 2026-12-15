@@ -5,7 +5,7 @@ import "@/components/editor/execution-highlight.css";
 import "@/components/examples/example-picker.css";
 
 export const metadata: Metadata = {
-  title: "JVM Lens · Java, made visible",
+  title: "Java-under-hood · Java, made visible",
   description:
     "Explore Java objects, references, stack frames, and static state through a bounded educational simulation.",
 };

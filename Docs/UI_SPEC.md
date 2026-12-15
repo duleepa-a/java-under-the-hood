@@ -2,7 +2,7 @@
 
 ## Product identity
 
-Name: **JVM Lens**
+Name: **Java-under-hood**
 
 Tagline: **See what happens behind your Java code.**
 
@@ -14,7 +14,7 @@ A full-height workspace:
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│ JVM Lens      Example: Student       Simulation       Run  Reset     │
+│ Java-under-hood      Example: Student       Simulation       Run  Reset     │
 ├──────────────────────────────┬───────────────────────────────────────┤
 │ CODE EDITOR                  │ MEMORY VISUALIZER                      │
 │                              │ [Heap] [Stack] [Class Data]            │
@@ -34,7 +34,7 @@ The exact proportions can be adjusted, but code and memory visualization should 
 ## Header
 
 Include:
-- JVM Lens wordmark.
+- Java-under-hood wordmark.
 - Current example/program name.
 - Clear mode label: `Simulation` for the initial MVP.
 - Run and Reset actions.

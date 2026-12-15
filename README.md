@@ -1,10 +1,10 @@
-# JVM Lens
+# Java-under-hood
 
 **See what happens behind your Java code.**
 
-JVM Lens is an educational web application for exploring Java's runtime behavior. Users write Java code in an editor, inspect a live class/field overview, and step through a program while a visual model shows objects, references, stack frames, and static state.
+Java-under-hood is an educational web application for exploring Java's runtime behavior. Users write Java code in an editor, inspect a live class/field overview, and step through a program while a visual model shows objects, references, stack frames, and static state.
 
-> Accuracy principle: JVM Lens visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
+> Accuracy principle: Java-under-hood visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
 
 ## Current milestone: Phase 5
 

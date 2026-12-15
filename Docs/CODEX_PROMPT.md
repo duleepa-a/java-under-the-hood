@@ -1,6 +1,6 @@
-# Initial Codex Prompt — JVM Lens
+# Initial Codex Prompt — Java-under-hood
 
-You are implementing **JVM Lens**, an educational Java memory visualization web application.
+You are implementing **Java-under-hood**, an educational Java memory visualization web application.
 
 Read `AGENTS.md`, `README.md`, `PLAN.md`, `ARCHITECTURE.md`, `MVP_SCOPE.md`, `UI_SPEC.md`, `MEMORY_MODEL.md`, `CODE_STYLE.md`, and `TESTING.md` before coding. Treat these documents as the product and engineering requirements.
 
@@ -9,7 +9,7 @@ Read `AGENTS.md`, `README.md`, `PLAN.md`, `ARCHITECTURE.md`, `MVP_SCOPE.md`, `UI
 Implement **Phase 0 and Phase 1** from `PLAN.md` only.
 
 The goal is a polished, responsive frontend foundation with:
-- A JVM Lens header and clear `Simulation` mode label.
+- A Java-under-hood header and clear `Simulation` mode label.
 - A Monaco Java code editor on the left.
 - A starter Java example involving a `Student` class, a static field, instance fields, object creation, and a static-field update.
 - A right-side memory panel with Heap, Stack, and Class Data tabs.

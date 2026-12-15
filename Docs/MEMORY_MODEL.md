@@ -1,4 +1,4 @@
-# JVM Lens — Conceptual Memory Model
+# Java-under-hood — Conceptual Memory Model
 
 ## Purpose and accuracy
 
@@ -32,7 +32,7 @@ Do not imply that all local variables are always physically stored in a simple c
 
 The JVM has a logical method area containing per-class structures such as runtime constant pools, field and method data, and method code. Actual implementation differs.
 
-Static fields are associated with their declaring class and are shared class-level state. For teaching purposes, JVM Lens displays them in a **Class Data / Static State** panel.
+Static fields are associated with their declaring class and are shared class-level state. For teaching purposes, Java-under-hood displays them in a **Class Data / Static State** panel.
 
 Important distinction:
 - The panel is a logical visualization of class-level state.

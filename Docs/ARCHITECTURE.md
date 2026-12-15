@@ -2,7 +2,7 @@
 
 ## High-level design
 
-JVM Lens should be organized around a one-way data flow:
+Java-under-hood should be organized around a one-way data flow:
 
 ```text
 Java source text
@@ -63,7 +63,7 @@ The UI should depend on interfaces rather than concrete implementations.
 ## Suggested folder structure
 
 ```text
-jvm-lens/
+java-under-hood/
 ├── AGENTS.md
 ├── README.md
 ├── PLAN.md
