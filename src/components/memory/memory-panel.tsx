@@ -1,4 +1,5 @@
-import { ScanLine } from "lucide-react";
+import { DeclarationCards, type PreviewControls } from "./declaration-cards";
+import { Info, ScanLine } from "lucide-react";
 import type { MemoryTab } from "@/features/memory/domain/preview";
 import { BeforeRunMap } from "./before-run-map";
 import { MemoryTabs } from "./memory-tabs";
@@ -12,6 +13,7 @@ import { EMPTY_MEMORY } from "@/features/execution/domain/execution";
 import type { RuntimeInteraction } from "./runtime-interaction";
 
 type MemoryPanelProps = {
+  preview: PreviewControls;
   activeTab: MemoryTab;
   onTabSelect: (tab: MemoryTab) => void;
   analysis: LiveSourceAnalysis;
@@ -22,11 +24,15 @@ type MemoryPanelProps = {
 export function MemoryPanel({
   activeTab,
   onTabSelect,
+  preview,
   analysis,
   execution,
   interaction,
 }: MemoryPanelProps) {
   const recorded = execution.result !== null || execution.running;
+  const showCards =
+    (!recorded || execution.stale) &&
+    (activeTab === "heap" || activeTab === "stack");
   const regions =
     activeTab === "all"
       ? (["heap", "stack", "class-data"] as const)
@@ -46,6 +52,15 @@ export function MemoryPanel({
         </span>
       </div>
       <MemoryTabs activeTab={activeTab} onSelect={onTabSelect} />
+      {showCards && (
+        <div className="sample-notice">
+          <Info size={14} />
+          <span>
+            <strong>Before Run</strong> · Previewing declarations from the
+            editor.
+          </span>
+        </div>
+      )}
       <div
         id="memory-content"
         role="tabpanel"
@@ -62,8 +77,15 @@ export function MemoryPanel({
               interaction={interaction}
             />
           ))}
+        {showCards && (
+          <DeclarationCards
+            tab={activeTab}
+            analysis={analysis}
+            controls={preview}
+          />
+        )}
         {activeTab === "class-data" && <ClassOverview analysis={analysis} />}
-        {(!recorded || execution.stale) && activeTab !== "class-data" && (
+        {(!recorded || execution.stale) && activeTab === "all" && (
           <BeforeRunMap analysis={analysis} tab={activeTab} />
         )}
       </div>

@@ -111,6 +111,38 @@ describe("frontend workspace", () => {
     expect(screen.getByRole("tab", { name: "Heap" })).toHaveFocus();
   });
 
+  it("updates the inspected Heap layout and restores hidden Stack cards", async () => {
+    const user = userEvent.setup();
+    render(<Workspace />);
+    const editor = screen.getByRole("textbox");
+    await user.clear(editor);
+    await user.paste("class Book { int pages = 80; void open() {} }");
+    await user.click(
+      await screen.findByRole("button", { name: /Inspect class Book/ }),
+    );
+    const inspector = screen.getByRole("complementary", { name: "Inspector" });
+    expect(within(inspector).getByText(/Each future Book/)).toBeVisible();
+    expect(screen.getByText("80")).toBeVisible();
+    await user.clear(editor);
+    await user.paste("class Note { int lines = 12; void read() {} }");
+    expect(await screen.findByText("int lines")).toBeVisible();
+    expect(within(inspector).getByText("NOTHING SELECTED")).toBeVisible();
+    expect(screen.queryByText("80")).toBeNull();
+    await user.click(screen.getByRole("tab", { name: "Stack" }));
+    const frame = { name: /Inspect void read/ };
+    await user.click(screen.getByRole("button", frame));
+    expect(
+      within(inspector).getByText(/Each invocation of read/),
+    ).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Hide preview" }));
+    expect(screen.queryByRole("button", frame)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Show preview" }));
+    expect(screen.getByRole("button", frame)).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+  });
+
   it("shows empty samples and resets the preview while preserving source", async () => {
     const user = userEvent.setup();
     render(<Workspace />);

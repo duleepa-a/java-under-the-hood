@@ -25,6 +25,7 @@ export function SampleCard({
         <span className="kind-badge">{item.kind}</span>
       </span>
       <span className="sample-fields">
+        {!item.fields.length && <span>No instance fields declared.</span>}
         {item.fields.map((field) => (
           <span className="sample-field" key={field.name}>
             <span>
@@ -36,7 +37,7 @@ export function SampleCard({
         ))}
       </span>
       <span className="sample-card-footer">
-        Inspect sample <ChevronRight size={13} />
+        Inspect declaration <ChevronRight size={13} />
       </span>
     </button>
   );

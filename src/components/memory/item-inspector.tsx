@@ -32,12 +32,12 @@ export function ItemInspector({
           <>
             <div className="inspector-item">
               <strong>{item.title}</strong>
-              <span>{item.subtitle} · Sample</span>
+              <span>{item.subtitle} · Source declaration</span>
             </div>
             <p>{item.explanation}</p>
           </>
         ) : (
-          <p>Select a sample object, frame, or class to explore its details.</p>
+          <p>Select a declaration to explore its details.</p>
         )}
       </div>
     </aside>

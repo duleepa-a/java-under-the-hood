@@ -102,6 +102,12 @@ export function Workspace() {
           </div>
           <MemoryPanel
             activeTab={workspace.activeTab}
+            preview={{
+              visible: workspace.showSamples,
+              toggle: workspace.toggleSamples,
+              selectedId: workspace.selectedId,
+              select: workspace.setSelectedId,
+            }}
             onTabSelect={workspace.selectTab}
             analysis={analysis}
             execution={execution}
