@@ -590,6 +590,7 @@ h1 > span {
 }
 .memory-canvas {
   padding: 17px;
+  margin-bottom: 10px;
   background-size: 16px 16px;
   background: var(--background);
   border-radius: 0;
@@ -634,6 +635,9 @@ h1 > span {
   border-radius: 0;
   border: 1px solid var(--border);
   box-shadow: 3px 3px 0 var(--border);
+}
+.region-stack .sample-card {
+  background: var(--mint);
 }
 .sample-card:hover {
   border-color: var(--region);

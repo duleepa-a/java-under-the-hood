@@ -42,9 +42,9 @@ export const SAMPLE_MEMORY: Record<
 };
 
 export const MEMORY_TABS = [
+  { id: "all", label: "All Memory", description: "All memory areas together" },
   { id: "heap", label: "Heap", description: "Objects & instance fields" },
   { id: "stack", label: "Stack", description: "Frames & local references" },
-  { id: "all", label: "All Memory", description: "All memory areas together" },
   {
     id: "class-data",
     label: "Class Data",

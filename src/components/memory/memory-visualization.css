@@ -379,15 +379,27 @@
   margin-top: 12px;
 }
 .declaration-area {
+  --card-fill: var(--lilac);
+  --card-ink: var(--violet);
   padding: 6px 10px;
-  border-left: 4px solid var(--violet);
+  border-left: 4px solid var(--card-ink);
   margin-top: 6px;
+  background: var(--card-fill);
+  /* Paint the outline inside the existing card so compact rows keep their size. */
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+  box-shadow: 2px 2px 0 var(--border);
 }
 .declaration-area[data-area="Heap"] {
-  border-color: var(--blue);
+  --card-fill: var(--sky);
+  --card-ink: var(--blue);
 }
 .declaration-area[data-area="Stack"] {
-  border-color: var(--teal);
+  --card-fill: var(--mint);
+  --card-ink: var(--teal);
+}
+.declaration-area h5 {
+  color: var(--card-ink);
 }
 .declaration-area small {
   font-weight: 400;
