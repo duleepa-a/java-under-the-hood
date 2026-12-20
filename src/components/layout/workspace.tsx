@@ -60,7 +60,7 @@ export function Workspace() {
               <span>Loaded / {workspace.example.title}</span>
             </div>
             <h1>
-              Java, made visible<span>.</span>
+              Java, made <span>visible.</span>
             </h1>
             <p>Write code. Explore the concepts. Connect the dots.</p>
           </div>
@@ -81,7 +81,6 @@ export function Workspace() {
               Supported syntax
             </a>
           </p>
-          <span className="phase-badge">PHASE 05</span>
         </div>
         <RunStatus execution={execution} />
         <ExamplePicker

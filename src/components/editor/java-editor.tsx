@@ -95,20 +95,20 @@ export function JavaEditor({
         }
         beforeMount={(monaco) =>
           monaco.editor.defineTheme("java-under-hood", {
-            base: "vs-dark",
+            base: "vs",
             inherit: true,
             rules: [
-              { token: "keyword", foreground: "BDACF5" },
-              { token: "string", foreground: "94CEAC" },
-              { token: "comment", foreground: "7E899D" },
+              { token: "keyword", foreground: "67408C" },
+              { token: "string", foreground: "23573E" },
+              { token: "comment", foreground: "625E55" },
             ],
             colors: {
-              "editor.background": "#10141c",
-              "editor.foreground": "#d4dcea",
-              "editorLineNumber.foreground": "#626e83",
-              "editorLineNumber.activeForeground": "#b6c5db",
-              "editor.lineHighlightBackground": "#171d28",
-              "editor.selectionBackground": "#2b3c5b",
+              "editor.background": "#fffef9",
+              "editor.foreground": "#292722",
+              "editorLineNumber.foreground": "#625e55",
+              "editorLineNumber.activeForeground": "#292722",
+              "editor.lineHighlightBackground": "#f5f2e9",
+              "editor.selectionBackground": "#c4dafa",
             },
           })
         }

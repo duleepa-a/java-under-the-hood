@@ -3,7 +3,11 @@ import { Aperture, ArrowUpRight } from "lucide-react";
 export function AppHeader() {
   return (
     <header className="app-header">
-      <a href="#workspace" className="brand" aria-label="Java-under-hood workspace">
+      <a
+        href="#workspace"
+        className="brand"
+        aria-label="Java-under-hood workspace"
+      >
         <span className="brand-mark">
           <Aperture size={23} />
         </span>
