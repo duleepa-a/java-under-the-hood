@@ -352,3 +352,51 @@
 .frame-return-note {
   background: var(--mint);
 }
+.before-run-map {
+  padding: 16px 18px;
+  border-bottom: 2px solid var(--border);
+  max-height: 24rem;
+  overflow: auto;
+}
+.before-run-map header,
+.declaration-area li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.before-run-map h3,
+.before-run-map h4,
+.before-run-map h5 {
+  font-weight: 700;
+}
+.before-run-map p,
+.declaration-area small,
+.declaration-area li span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.before-run-map article {
+  margin-top: 12px;
+}
+.declaration-area {
+  padding: 6px 10px;
+  border-left: 4px solid var(--violet);
+  margin-top: 6px;
+}
+.declaration-area:nth-of-type(2) {
+  border-color: var(--blue);
+}
+.declaration-area:nth-of-type(3) {
+  border-color: var(--teal);
+}
+.declaration-area small {
+  font-weight: 400;
+  margin-left: 5px;
+}
+.declaration-area code {
+  overflow-wrap: anywhere;
+}
+.declaration-area li span {
+  white-space: nowrap;
+}

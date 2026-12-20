@@ -4,6 +4,7 @@ import {
   SAMPLE_MEMORY,
 } from "@/features/memory/application/sample-memory";
 import type { MemoryTab } from "@/features/memory/domain/preview";
+import { BeforeRunMap } from "./before-run-map";
 import { MemoryTabs } from "./memory-tabs";
 import { SampleCard } from "./sample-card";
 import { ItemInspector } from "./item-inspector";
@@ -69,6 +70,7 @@ export function MemoryPanel({
               : "SAMPLE DATA"}
         </span>
       </div>
+      {!recorded && <BeforeRunMap analysis={analysis} />}
       <MemoryTabs activeTab={activeTab} onSelect={onTabSelect} />
       <div className="sample-notice">
         <Info size={14} />

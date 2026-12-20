@@ -21,6 +21,13 @@ test("Class Data follows source edits and reports limitations without Run", asyn
   await expect(page.locator(".monaco-editor")).toBeVisible();
   await page.getByRole("tab", { name: "Class Data" }).click();
   const overview = page.getByRole("region", { name: "Live source overview" });
+  const preview = page.getByRole("region", { name: "Before Run" });
+  const shared = preview
+    .locator(".declaration-area")
+    .filter({ hasText: "Shared static fields" });
+  const instances = preview
+    .locator(".declaration-area")
+    .filter({ hasText: "Fields per future instance" });
   await expect(overview.getByText("university", { exact: true })).toBeVisible();
   await expect(overview.getByText('"UCSC"', { exact: true })).toBeVisible();
   await expect(overview.getByText('"MIT"', { exact: true })).toHaveCount(0);
@@ -36,6 +43,7 @@ test("Class Data follows source edits and reports limitations without Run", asyn
   ).toBeVisible();
   await expect(overview.getByRole("article")).toHaveCount(1);
   await expect(overview.getByText("static", { exact: true })).toBeVisible();
+  await expect(shared).toContainText("int age = 20");
   await expect(
     overview.getByText("void rename(String value)", { exact: true }),
   ).toBeVisible();
@@ -44,6 +52,8 @@ test("Class Data follows source edits and reports limitations without Run", asyn
     "class Person { int age = 21; String rename(int value) { return null; } }",
   );
   await expect(overview.getByText("instance", { exact: true })).toBeVisible();
+  await expect(instances).toContainText("int age = 21");
+  await expect(shared).not.toContainText("age");
   await expect(
     overview.getByText("String rename(int value)", { exact: true }),
   ).toBeVisible();
@@ -51,6 +61,7 @@ test("Class Data follows source edits and reports limitations without Run", asyn
 
   await replaceSource(page, "class Broken { int value = ; }");
   await expect(page.getByText(/Could not parse this source/)).toBeVisible();
+  await expect(preview.getByRole("article")).toHaveCount(0);
   await expect(
     overview.getByRole("heading", { name: "Person", exact: true }),
   ).toHaveCount(0);
