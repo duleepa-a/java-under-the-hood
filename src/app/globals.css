@@ -99,15 +99,17 @@ code,
   font-family: Consolas, "Liberation Mono", monospace;
 }
 .skip-link {
+  clip-path: inset(50%);
   position: fixed;
   top: -60px;
   left: 16px;
   padding: 10px 16px;
-  background: var(--blue);
+  background: var(--yellow);
   color: var(--text);
   z-index: 100;
 }
 .skip-link:focus {
+  clip-path: none;
   top: 12px;
 }
 .app-header {

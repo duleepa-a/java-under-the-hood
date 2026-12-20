@@ -6,7 +6,7 @@ Name: **Java-under-hood**
 
 Tagline: **See what happens behind your Java code.**
 
-Visual direction: modern developer tool, dark-first, clean, precise, calm. Use restrained blue/violet/teal accents. Avoid excessive gradients, glowing borders, or decorative animation that competes with code.
+Visual direction: minimalist Neo-Brutalist / indie zine, with warm paper, dark ink, square outlines, small offset shadows, and bold editorial typography. Use light pink, sky blue, mint, lilac, and yellow panels. Keep the editor and diagrams clear; avoid decorative imagery, gradients, and motion that competes with code. Monaco uses a matching light theme.
 
 ## Desktop layout
 

@@ -17,7 +17,7 @@ test("editor and sample exploration work without claiming execution", async ({
       .locator(".view-lines span")
       .filter({ hasText: /^class$/ })
       .first(),
-  ).toHaveCSS("color", "rgb(189, 172, 245)");
+  ).toHaveCSS("color", "rgb(103, 64, 140)");
 
   await page.getByRole("button", { name: "Inspect Student Object #1" }).click();
   await expect(

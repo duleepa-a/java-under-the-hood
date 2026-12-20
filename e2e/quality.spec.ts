@@ -20,7 +20,7 @@ test("examples support keyboard loading, edit protection, diagnostic recovery, a
   const chooser = page.getByRole("combobox", { name: "Explore an example" });
   await chooser.focus();
   await expect(chooser).toHaveCSS("outline-style", "solid");
-  await expect(chooser).toHaveCSS("outline-color", "rgb(138, 180, 250)");
+  await expect(chooser).toHaveCSS("outline-color", "rgb(41, 79, 131)");
   // Chrome can quantize the 2px CSS outline at fractional Windows display scaling.
   expect(
     await chooser.evaluate((node) =>

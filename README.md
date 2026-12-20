@@ -6,6 +6,11 @@ Java-under-hood is an educational web application for exploring Java's runtime b
 
 > Accuracy principle: Java-under-hood visualizes a simplified _logical model_ of JVM execution. It must not claim to display exact physical memory addresses or imply that all JVM implementations store runtime data identically.
 
+The interface uses a light Neo-Brutalist / indie zine style: warm paper, pastel
+panels, dark outlines, offset shadows, bold headings, and a matching light Java
+editor. Keyboard focus, reduced motion, and labelled simulation states remain
+part of the design.
+
 ## Current milestone: Phase 5
 
 Run now records a deterministic educational simulation of a deliberately narrow

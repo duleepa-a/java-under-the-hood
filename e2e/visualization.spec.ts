@@ -65,7 +65,7 @@ test("selected events highlight matching source, affected values, and inspectabl
   );
   await expect(page.locator(".execution-source-line").first()).toHaveCSS(
     "background-color",
-    "rgb(33, 51, 74)",
+    "rgb(248, 230, 109)",
   );
   const object = page.getByRole("article", { name: "Student #1", exact: true });
   await expect(object).toHaveAttribute("data-affected", "true");
