@@ -66,9 +66,7 @@ test("starter simulation supports reversible stepping, playback, references, sta
     page.getByRole("button", { name: "Play", exact: true }),
   ).toBeEnabled();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Inspect Student Object #1" }),
-  ).toBeVisible();
+  await expect(page.getByRole("region", { name: "Before Run" })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Step forward", exact: true }),
   ).toBeDisabled();

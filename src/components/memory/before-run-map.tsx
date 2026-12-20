@@ -1,6 +1,12 @@
 import type { LiveSourceAnalysis } from "@/features/source-analysis/application/use-source-analysis";
 
-export function BeforeRunMap({ analysis }: { analysis: LiveSourceAnalysis }) {
+export function BeforeRunMap({
+  analysis,
+  tab,
+}: {
+  analysis: LiveSourceAnalysis;
+  tab: "heap" | "stack" | "all";
+}) {
   const { pending, result } = analysis;
   const classes = result?.classes ?? [];
   return (
@@ -39,7 +45,10 @@ export function BeforeRunMap({ analysis }: { analysis: LiveSourceAnalysis }) {
               }
             >
               <h4>class {declaration.name}</h4>
-              {(["Class Data", "Heap", "Stack"] as const).map((area) => {
+              {(tab === "all"
+                ? ["Class Data", "Heap", "Stack"]
+                : [tab === "heap" ? "Heap" : "Stack"]
+              ).map((area) => {
                 const rows =
                   area === "Stack"
                     ? declaration.callables.map((callable) => ({
@@ -61,7 +70,7 @@ export function BeforeRunMap({ analysis }: { analysis: LiveSourceAnalysis }) {
                           line: field.location.line,
                         }));
                 return (
-                  <div className="declaration-area" key={area}>
+                  <div className="declaration-area" data-area={area} key={area}>
                     <h5>
                       {area}{" "}
                       <small>

@@ -103,11 +103,6 @@ export function Workspace() {
           <MemoryPanel
             activeTab={workspace.activeTab}
             onTabSelect={workspace.selectTab}
-            selectedId={workspace.selectedId}
-            onSelect={workspace.setSelectedId}
-            showSamples={workspace.showSamples}
-            onToggleSamples={workspace.toggleSamples}
-            isEdited={workspace.isEdited}
             analysis={analysis}
             execution={execution}
             interaction={{

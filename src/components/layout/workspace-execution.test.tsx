@@ -77,11 +77,18 @@ describe("recorded simulation workspace", () => {
         "→ Student #1",
       ),
     ).toBeVisible();
+    await user.click(screen.getByRole("tab", { name: "All Memory" }));
+    const combined = within(screen.getByRole("tabpanel"));
+    for (const name of [
+      "Recorded heap",
+      "Recorded stack",
+      "Recorded static state",
+    ]) {
+      expect(combined.getByRole("region", { name })).toBeVisible();
+    }
     await user.click(screen.getByRole("button", { name: "Reset" }));
     expect(screen.getByRole("button", { name: "Step forward" })).toBeDisabled();
-    expect(
-      screen.getByRole("button", { name: "Inspect Student Object #1" }),
-    ).toBeVisible();
+    expect(screen.getByRole("region", { name: "Before Run" })).toBeVisible();
   });
 
   it("shows selected-step output, marks edited source stale, and reruns the new source", async () => {

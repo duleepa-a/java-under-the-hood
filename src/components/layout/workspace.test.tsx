@@ -21,7 +21,7 @@ vi.mock("@/components/editor/editor-panel", () => ({
 }));
 
 describe("frontend workspace", () => {
-  it("updates live declarations and reports invalid source without altering heap samples", async () => {
+  it("updates live declarations and reports invalid source and clears invalid heap declarations", async () => {
     const user = userEvent.setup();
     render(<Workspace />);
     const editor = screen.getByRole("textbox", { name: "Java source code" });
@@ -58,9 +58,7 @@ describe("frontend workspace", () => {
       within(overview).queryByRole("heading", { name: "Person" }),
     ).not.toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Heap" }));
-    expect(
-      screen.getByRole("button", { name: "Inspect Student Object #1" }),
-    ).toBeVisible();
+    expect(screen.getByText(/Waiting for valid declarations/)).toBeVisible();
     expect(screen.getByRole("button", { name: /Run/ })).toBeEnabled();
   });
 
@@ -79,7 +77,7 @@ describe("frontend workspace", () => {
   it("labels pre-run samples and disables timeline controls until Run", () => {
     render(<Workspace />);
     expect(screen.getByText("Simulation")).toBeVisible();
-    expect(screen.getByText(/Illustrative samples only/)).toBeVisible();
+    expect(screen.getByText("Before Run")).toBeVisible();
     expect(screen.getByRole("button", { name: /Run/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Step back/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: /Step forward/ })).toBeDisabled();
@@ -90,10 +88,7 @@ describe("frontend workspace", () => {
   it("supports selection, keyboard tab navigation, and clearing stale selection", async () => {
     const user = userEvent.setup();
     render(<Workspace />);
-    await user.click(
-      screen.getByRole("button", { name: "Inspect Student Object #1" }),
-    );
-    expect(screen.getByText(/An illustrative Student instance/)).toBeVisible();
+    expect(await screen.findByText("String name")).toBeVisible();
     await user.click(screen.getByRole("tab", { name: "Heap" }));
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Stack" })).toHaveFocus();
@@ -101,9 +96,9 @@ describe("frontend workspace", () => {
       "aria-selected",
       "true",
     );
-    expect(screen.getByText(/Select a sample object/)).toBeVisible();
+
     expect(
-      within(screen.getByRole("tabpanel")).getByText("Student.main"),
+      within(screen.getByRole("tabpanel")).getByText(/main\(String/),
     ).toBeVisible();
     await user.keyboard("{End}");
     expect(screen.getByRole("tab", { name: "Class Data" })).toHaveFocus();
@@ -120,25 +115,14 @@ describe("frontend workspace", () => {
     const user = userEvent.setup();
     render(<Workspace />);
     await user.clear(screen.getByRole("textbox", { name: "Java source code" }));
-    expect(screen.getByText(/Source edited/)).toBeVisible();
     expect(await screen.findByText(/Your editor is empty/)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Hide samples" }));
-    expect(screen.getByText("No memory state to display")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Reset" }));
-    expect(
-      screen.getByRole("button", { name: "Inspect Student Object #1" }),
-    ).toBeVisible();
     expect(screen.getByRole("textbox")).toHaveValue("");
   });
 
   it("collapses diagnostics and clears an inspected item", async () => {
     const user = userEvent.setup();
     render(<Workspace />);
-    await user.click(
-      screen.getByRole("button", { name: "Inspect Student Object #2" }),
-    );
-    await user.click(screen.getByRole("button", { name: "Clear selection" }));
-    expect(screen.getByText(/Select a sample object/)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Collapse output" }));
     expect(screen.queryByText(/No program output/)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Expand output" }));

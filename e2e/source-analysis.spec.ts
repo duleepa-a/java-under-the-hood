@@ -43,7 +43,9 @@ test("Class Data follows source edits and reports limitations without Run", asyn
   ).toBeVisible();
   await expect(overview.getByRole("article")).toHaveCount(1);
   await expect(overview.getByText("static", { exact: true })).toBeVisible();
+  await page.getByRole("tab", { name: "All Memory" }).click();
   await expect(shared).toContainText("int age = 20");
+  await page.getByRole("tab", { name: "Class Data" }).click();
   await expect(
     overview.getByText("void rename(String value)", { exact: true }),
   ).toBeVisible();
@@ -52,8 +54,10 @@ test("Class Data follows source edits and reports limitations without Run", asyn
     "class Person { int age = 21; String rename(int value) { return null; } }",
   );
   await expect(overview.getByText("instance", { exact: true })).toBeVisible();
+  await page.getByRole("tab", { name: "All Memory" }).click();
   await expect(instances).toContainText("int age = 21");
   await expect(shared).not.toContainText("age");
+  await page.getByRole("tab", { name: "Class Data" }).click();
   await expect(
     overview.getByText("String rename(int value)", { exact: true }),
   ).toBeVisible();

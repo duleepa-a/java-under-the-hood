@@ -41,7 +41,10 @@ assignments, aliasing/null, same-class void calls, and basic println.
 
 Unsupported programs are blocked with diagnostics. Failed recordings are marked
 incomplete. Editing source pauses playback and labels the recording stale until
-Run refreshes it. Before Run, Heap and Stack remain labelled sample fixtures.
+Run refreshes it. Before Run, Heap lists instance field declarations, Stack lists
+callable signatures, and Class Data shows declarations and written initializers.
+All Memory groups the three areas by class while editing and shows all three
+recorded regions at the selected timeline step after Run.
 No Java process, backend, or JVM instrumentation is involved. See the
 [exact simulation subset and limits](Docs/SIMULATION.md) and the independent
 [live source-analysis strategy](Docs/SOURCE_ANALYSIS.md).
@@ -128,7 +131,7 @@ execution events produce immutable snapshots through a pure reducer. Parsing,
 subset validation, statement/expression lowering, binding access, and recording
 have focused modules. No backend or JVM instrumentation has been introduced.
 
-Reset clears the recording and restores the Heap tab, sample visibility, and
+Reset clears the recording and restores the Heap tab and
 empty selection while preserving edited source. Restore example explicitly
 replaces the editor content with the loaded example. Loading another example
 clears the recording and asks before replacing edits. Source is held in memory

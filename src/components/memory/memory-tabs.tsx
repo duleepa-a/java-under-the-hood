@@ -3,7 +3,12 @@ import { Boxes, Layers3, Database } from "lucide-react";
 import { MEMORY_TABS } from "@/features/memory/application/sample-memory";
 import type { MemoryTab } from "@/features/memory/domain/preview";
 
-const TAB_ICONS = { heap: Boxes, stack: Layers3, "class-data": Database };
+const TAB_ICONS = {
+  heap: Boxes,
+  all: Layers3,
+  stack: Layers3,
+  "class-data": Database,
+};
 
 export function MemoryTabs({
   activeTab,

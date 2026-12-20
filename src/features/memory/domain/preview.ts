@@ -1,4 +1,4 @@
-export type MemoryTab = "heap" | "stack" | "class-data";
+export type MemoryTab = "heap" | "stack" | "class-data" | "all";
 
 export type PreviewItem = {
   id: string;

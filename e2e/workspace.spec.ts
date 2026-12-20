@@ -19,19 +19,20 @@ test("editor and sample exploration work without claiming execution", async ({
       .first(),
   ).toHaveCSS("color", "rgb(103, 64, 140)");
 
-  await page.getByRole("button", { name: "Inspect Student Object #1" }).click();
-  await expect(
-    page.getByText(/An illustrative Student instance/),
-  ).toBeVisible();
+  await expect(page.getByRole("tabpanel")).toContainText("String name");
   await page.getByRole("tab", { name: "Stack", exact: true }).click();
-  await expect(page.getByText("Student.main", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("tabpanel").getByText(/main\(String/),
+  ).toBeVisible();
   await page.getByRole("tab", { name: "Class Data" }).click();
   await expect(
     page.getByRole("tabpanel").getByText("university", { exact: true }),
   ).toBeVisible();
   await page.getByRole("tab", { name: "Heap", exact: true }).click();
-  await page.getByRole("button", { name: "Hide samples" }).click();
-  await expect(page.getByText("No memory state to display")).toBeVisible();
+  await page.getByRole("tab", { name: "All Memory" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText(
+    "Shared static fields",
+  );
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(
     page.getByRole("tab", { name: "Heap", exact: true }),
@@ -40,9 +41,13 @@ test("editor and sample exploration work without claiming execution", async ({
   // Monaco's accessible editor is exercised here rather than mocked as in component tests.
   const editor = page.getByRole("textbox", { name: "Java source code" });
   await editor.fill("class Changed {}");
-  await expect(page.getByText(/Source edited/)).toBeVisible();
+  await expect(
+    page.getByRole("tabpanel").getByText("class Changed"),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Restore example" }).click();
-  await expect(page.getByText(/Illustrative samples only/)).toBeVisible();
+  await expect(
+    page.getByRole("tabpanel").getByText("class Student"),
+  ).toBeVisible();
 
   expect(
     await page.evaluate(

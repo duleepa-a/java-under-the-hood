@@ -355,7 +355,6 @@
 .before-run-map {
   padding: 16px 18px;
   border-bottom: 2px solid var(--border);
-  max-height: 24rem;
   overflow: auto;
 }
 .before-run-map header,
@@ -384,10 +383,10 @@
   border-left: 4px solid var(--violet);
   margin-top: 6px;
 }
-.declaration-area:nth-of-type(2) {
+.declaration-area[data-area="Heap"] {
   border-color: var(--blue);
 }
-.declaration-area:nth-of-type(3) {
+.declaration-area[data-area="Stack"] {
   border-color: var(--teal);
 }
 .declaration-area small {
